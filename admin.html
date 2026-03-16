@@ -1,0 +1,297 @@
+<!-- admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Admin Dashboard</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="admin.html" class="active">Admin</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@admin</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 👑 ADMIN DASHBOARD -->
+<section class="admin-dashboard">
+    <div class="admin-header">
+        <h1 class="gradient-text">👑 Admin Dashboard</h1>
+        <p>Manage MemeWars platform</p>
+    </div>
+    
+    <!-- Stats Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3 id="totalUsers">15,234</h3>
+                <p>Total Users</p>
+            </div>
+            <div class="stat-change up">+12%</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">⚔️</div>
+            <div class="stat-info">
+                <h3 id="totalBattles">3,456</h3>
+                <p>Total Battles</p>
+            </div>
+            <div class="stat-change up">+8%</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🎨</div>
+            <div class="stat-info">
+                <h3 id="totalMemes">45,678</h3>
+                <p>Total Memes</p>
+            </div>
+            <div class="stat-change up">+15%</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🚨</div>
+            <div class="stat-info">
+                <h3 id="pendingReports">23</h3>
+                <p>Pending Reports</p>
+            </div>
+            <div class="stat-change down">-5%</div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+        <h2>Quick Actions</h2>
+        <div class="action-buttons">
+            <button class="action-btn" onclick="window.location.href='admin-users.html'">
+                <i class="fas fa-users"></i>
+                Manage Users
+            </button>
+            <button class="action-btn" onclick="window.location.href='admin-battles.html'">
+                <i class="fas fa-sword"></i>
+                Manage Battles
+            </button>
+            <button class="action-btn" onclick="window.location.href='admin-reports.html'">
+                <i class="fas fa-flag"></i>
+                View Reports
+            </button>
+            <button class="action-btn" onclick="clearCache()">
+                <i class="fas fa-broom"></i>
+                Clear Cache
+            </button>
+        </div>
+    </div>
+    
+    <!-- Two Column Layout -->
+    <div class="admin-grid">
+        <!-- Recent Users -->
+        <div class="admin-card">
+            <div class="card-header">
+                <h2><i class="fas fa-user-plus"></i> Recent Users</h2>
+                <a href="admin-users.html">View All →</a>
+            </div>
+            
+            <div class="recent-list">
+                <div class="recent-item">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <h4>@memeKing</h4>
+                        <p>Joined 5 min ago</p>
+                    </div>
+                    <button class="btn-small" onclick="viewUser('@memeKing')">View</button>
+                </div>
+                
+                <div class="recent-item">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <h4>@roastQueen</h4>
+                        <p>Joined 15 min ago</p>
+                    </div>
+                    <button class="btn-small" onclick="viewUser('@roastQueen')">View</button>
+                </div>
+                
+                <div class="recent-item">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <h4>@comicBaba</h4>
+                        <p>Joined 1 hour ago</p>
+                    </div>
+                    <button class="btn-small" onclick="viewUser('@comicBaba')">View</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Reports -->
+        <div class="admin-card">
+            <div class="card-header">
+                <h2><i class="fas fa-flag"></i> Recent Reports</h2>
+                <a href="admin-reports.html">View All →</a>
+            </div>
+            
+            <div class="reports-list">
+                <div class="report-item">
+                    <div class="report-priority high">🔴</div>
+                    <div class="report-info">
+                        <h4>Hate Speech</h4>
+                        <p>Reported by @user123</p>
+                    </div>
+                    <button class="btn-small" onclick="viewReport(1)">Review</button>
+                </div>
+                
+                <div class="report-item">
+                    <div class="report-priority medium">🟡</div>
+                    <div class="report-info">
+                        <h4>Spam</h4>
+                        <p>Reported by @user456</p>
+                    </div>
+                    <button class="btn-small" onclick="viewReport(2)">Review</button>
+                </div>
+                
+                <div class="report-item">
+                    <div class="report-priority low">🟢</div>
+                    <div class="report-info">
+                        <h4>Copyright</h4>
+                        <p>Reported by @user789</p>
+                    </div>
+                    <button class="btn-small" onclick="viewReport(3)">Review</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Charts Section -->
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>User Growth</h3>
+            <div class="chart-placeholder">
+                <div class="bar-chart">
+                    <div class="bar" style="height: 60px">Mon</div>
+                    <div class="bar" style="height: 80px">Tue</div>
+                    <div class="bar" style="height: 45px">Wed</div>
+                    <div class="bar" style="height: 70px">Thu</div>
+                    <div class="bar" style="height: 90px">Fri</div>
+                    <div class="bar" style="height: 65px">Sat</div>
+                    <div class="bar" style="height: 85px">Sun</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chart-card">
+            <h3>Battle Activity</h3>
+            <div class="chart-placeholder">
+                <div class="pie-chart">
+                    <div class="pie-segment" style="--percentage: 65">Live 65%</div>
+                    <div class="pie-segment" style="--percentage: 35">Upcoming 35%</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- System Status -->
+    <div class="system-status">
+        <h2>System Status</h2>
+        <div class="status-grid">
+            <div class="status-item">
+                <span class="status-label">Server</span>
+                <span class="status-value online">● Online</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Database</span>
+                <span class="status-value online">● Connected</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Cache</span>
+                <span class="status-value online">● Working</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">API</span>
+                <span class="status-value online">● 200 OK</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Storage</span>
+                <span class="status-value warning">⚠️ 75% Used</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Memory</span>
+                <span class="status-value online">● 45% Used</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (!auth.isAuthenticated() || !auth.isAdmin()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    loadAdminData();
+});
+
+function loadAdminData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+    }
+}
+
+function viewUser(username) {
+    window.location.href = `admin-users.html?user=${username}`;
+}
+
+function viewReport(reportId) {
+    window.location.href = `admin-reports.html?id=${reportId}`;
+}
+
+function clearCache() {
+    if (confirm('Clear system cache?')) {
+        alert('Cache cleared successfully!');
+    }
+}
+
+function logout() {
+    auth.logout();
+}
+</script>
+
+</body>
+</html>

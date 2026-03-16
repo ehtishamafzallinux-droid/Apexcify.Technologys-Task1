@@ -1,0 +1,252 @@
+<!-- admin-users.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Manage Users</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="admin.html">Admin</a>
+            <a href="admin-users.html" class="active">Users</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@admin</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- 👥 MANAGE USERS SECTION -->
+<section class="admin-page">
+    <div class="admin-header">
+        <h1 class="gradient-text">👥 Manage Users</h1>
+        <p>View, edit, and manage all users</p>
+    </div>
+    
+    <!-- Filters and Search -->
+    <div class="admin-filters">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search users..." onkeyup="searchUsers()">
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterUsers('all')">All</button>
+            <button class="filter-btn" onclick="filterUsers('active')">Active</button>
+            <button class="filter-btn" onclick="filterUsers('banned')">Banned</button>
+            <button class="filter-btn" onclick="filterUsers('reported')">Reported</button>
+        </div>
+    </div>
+    
+    <!-- Users Table -->
+    <div class="admin-table-container">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Email</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="usersTableBody">
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar">👑</div>
+                            <div>
+                                <strong>@memeKing</strong>
+                                <small>ID: 12345</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>memeKing@email.com</td>
+                    <td>Jan 15, 2024</td>
+                    <td><span class="status-badge active">Active</span></td>
+                    <td>
+                        <button class="action-btn" onclick="viewUser('@memeKing')"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="warnUser('@memeKing')"><i class="fas fa-exclamation"></i></button>
+                        <button class="action-btn" onclick="banUser('@memeKing')"><i class="fas fa-ban"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar">👸</div>
+                            <div>
+                                <strong>@roastQueen</strong>
+                                <small>ID: 12346</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>roastQueen@email.com</td>
+                    <td>Jan 20, 2024</td>
+                    <td><span class="status-badge active">Active</span></td>
+                    <td>
+                        <button class="action-btn" onclick="viewUser('@roastQueen')"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="warnUser('@roastQueen')"><i class="fas fa-exclamation"></i></button>
+                        <button class="action-btn" onclick="banUser('@roastQueen')"><i class="fas fa-ban"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar">🧔</div>
+                            <div>
+                                <strong>@comicBaba</strong>
+                                <small>ID: 12347</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>comicBaba@email.com</td>
+                    <td>Feb 1, 2024</td>
+                    <td><span class="status-badge active">Active</span></td>
+                    <td>
+                        <button class="action-btn" onclick="viewUser('@comicBaba')"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="warnUser('@comicBaba')"><i class="fas fa-exclamation"></i></button>
+                        <button class="action-btn" onclick="banUser('@comicBaba')"><i class="fas fa-ban"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar">😂</div>
+                            <div>
+                                <strong>@laughRiot</strong>
+                                <small>ID: 12348</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>laughRiot@email.com</td>
+                    <td>Feb 5, 2024</td>
+                    <td><span class="status-badge active">Active</span></td>
+                    <td>
+                        <button class="action-btn" onclick="viewUser('@laughRiot')"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="warnUser('@laughRiot')"><i class="fas fa-exclamation"></i></button>
+                        <button class="action-btn" onclick="banUser('@laughRiot')"><i class="fas fa-ban"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar">👨‍⚕️</div>
+                            <div>
+                                <strong>@memeDoctor</strong>
+                                <small>ID: 12349</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>memeDoctor@email.com</td>
+                    <td>Feb 10, 2024</td>
+                    <td><span class="status-badge banned">Banned</span></td>
+                    <td>
+                        <button class="action-btn" onclick="viewUser('@memeDoctor')"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="unbanUser('@memeDoctor')"><i class="fas fa-check"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-cell">
+                            <div class="user-avatar">🔥</div>
+                            <div>
+                                <strong>@roastMaster</strong>
+                                <small>ID: 12350</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>roastMaster@email.com</td>
+                    <td>Feb 15, 2024</td>
+                    <td><span class="status-badge reported">Reported</span></td>
+                    <td>
+                        <button class="action-btn" onclick="viewUser('@roastMaster')"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="warnUser('@roastMaster')"><i class="fas fa-exclamation"></i></button>
+                        <button class="action-btn" onclick="banUser('@roastMaster')"><i class="fas fa-ban"></i></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">4</button>
+        <button class="page-btn">5</button>
+        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+</section>
+
+<script>
+function searchUsers() {
+    const search = document.getElementById('searchInput').value;
+    console.log('Searching:', search);
+}
+
+function filterUsers(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    console.log('Filtering:', filter);
+}
+
+function viewUser(username) {
+    alert(`Viewing user: ${username}`);
+}
+
+function warnUser(username) {
+    if (confirm(`Send warning to ${username}?`)) {
+        alert(`Warning sent to ${username}`);
+    }
+}
+
+function banUser(username) {
+    if (confirm(`Are you sure you want to ban ${username}?`)) {
+        alert(`${username} has been banned`);
+        event.target.closest('tr').querySelector('.status-badge').textContent = 'Banned';
+        event.target.closest('tr').querySelector('.status-badge').className = 'status-badge banned';
+    }
+}
+
+function unbanUser(username) {
+    if (confirm(`Unban ${username}?`)) {
+        alert(`${username} has been unbanned`);
+        event.target.closest('tr').querySelector('.status-badge').textContent = 'Active';
+        event.target.closest('tr').querySelector('.status-badge').className = 'status-badge active';
+    }
+}
+
+function logout() {
+    window.location.href = 'login.html';
+}
+</script>
+
+</body>
+</html>

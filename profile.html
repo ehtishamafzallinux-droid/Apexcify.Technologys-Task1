@@ -1,0 +1,369 @@
+<!-- profile.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Profile</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/profile.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html" class="active">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 👤 PROFILE SECTION -->
+<section class="profile">
+    <!-- Cover Photo -->
+    <div class="profile-cover">
+        <div class="cover-actions">
+            <button class="btn-secondary btn-small" onclick="changeCover()">
+                <i class="fas fa-camera"></i> Change Cover
+            </button>
+        </div>
+    </div>
+    
+    <!-- Profile Info -->
+    <div class="profile-info">
+        <div class="profile-avatar">
+            <img src="assets/images/default-avatar.png" alt="Profile" id="profileAvatar">
+            <button class="edit-avatar" onclick="changeAvatar()">
+                <i class="fas fa-camera"></i>
+            </button>
+        </div>
+        
+        <div class="profile-details">
+            <div class="profile-header">
+                <div>
+                    <h1 id="profileUsername">@username</h1>
+                    <p id="profileBio">Meme lover | Battle champion | Professional roaster 🔥</p>
+                </div>
+                <button class="btn-primary" onclick="editProfile()">
+                    <i class="fas fa-edit"></i> Edit Profile
+                </button>
+            </div>
+            
+            <div class="profile-stats">
+                <div class="stat" onclick="window.location.href='followers.html'">
+                    <span id="profileMemes">156</span>
+                    <p>Memes</p>
+                </div>
+                <div class="stat" onclick="window.location.href='followers.html'">
+                    <span id="profileFollowers">1.2k</span>
+                    <p>Followers</p>
+                </div>
+                <div class="stat" onclick="window.location.href='following.html'">
+                    <span id="profileFollowing">345</span>
+                    <p>Following</p>
+                </div>
+                <div class="stat">
+                    <span id="profileBattles">47</span>
+                    <p>Battles Won</p>
+                </div>
+            </div>
+            
+            <div class="profile-badges">
+                <span class="badge" title="Diamond League">💎 Diamond</span>
+                <span class="badge" title="30 Day Streak">🔥 30 Day Streak</span>
+                <span class="badge" title="Verified Creator">✅ Verified</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Profile Tabs -->
+    <div class="profile-tabs">
+        <button class="tab-btn active" onclick="showTab('memes')">
+            <i class="fas fa-images"></i> Memes
+        </button>
+        <button class="tab-btn" onclick="showTab('battles')">
+            <i class="fas fa-sword"></i> Battles
+        </button>
+        <button class="tab-btn" onclick="showTab('about')">
+            <i class="fas fa-info-circle"></i> About
+        </button>
+    </div>
+    
+    <!-- Tab Content - Memes -->
+    <div class="tab-content active" id="memesTab">
+        <div class="memes-grid" id="userMemes">
+            <!-- Meme 1 -->
+            <div class="meme-card">
+                <img src="assets/images/meme1.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/300?text=😂'">
+                <div class="meme-overlay">
+                    <div class="meme-stats">
+                        <span><i class="fas fa-heart"></i> 234</span>
+                        <span><i class="fas fa-comment"></i> 45</span>
+                        <span><i class="fas fa-eye"></i> 1.2k</span>
+                    </div>
+<button class="btn-small" onclick="viewMemeDetails(1)">View Comments</button>
+                </div>
+            </div>
+            
+            <!-- Meme 2 -->
+            <div class="meme-card">
+                <img src="assets/images/meme2.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/300?text=🤣'">
+                <div class="meme-overlay">
+                    <div class="meme-stats">
+                        <span><i class="fas fa-heart"></i> 567</span>
+                        <span><i class="fas fa-comment"></i> 89</span>
+                        <span><i class="fas fa-eye"></i> 2.3k</span>
+                    </div>
+                    <button class="btn-small" onclick="viewMemeDetails(2)">View</button>
+                </div>
+            </div>
+            
+            <!-- Meme 3 -->
+            <div class="meme-card">
+                <img src="assets/images/meme3.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/300?text=😭'">
+                <div class="meme-overlay">
+                    <div class="meme-stats">
+                        <span><i class="fas fa-heart"></i> 123</span>
+                        <span><i class="fas fa-comment"></i> 23</span>
+                        <span><i class="fas fa-eye"></i> 890</span>
+                    </div>
+                    <button class="btn-small" onclick="viewMemeDetails(3)">View</button>
+                </div>
+            </div>
+            
+            <!-- Meme 4 -->
+            <div class="meme-card">
+                <img src="assets/images/meme4.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/300?text=😤'">
+                <div class="meme-overlay">
+                    <div class="meme-stats">
+                        <span><i class="fas fa-heart"></i> 890</span>
+                        <span><i class="fas fa-comment"></i> 156</span>
+                        <span><i class="fas fa-eye"></i> 3.4k</span>
+                    </div>
+                    <button class="btn-small" onclick="viewMemeDetails(4)">View</button>
+                </div>
+            </div>
+            
+            <!-- Meme 5 -->
+            <div class="meme-card">
+                <img src="assets/images/meme5.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/300?text=💀'">
+                <div class="meme-overlay">
+                    <div class="meme-stats">
+                        <span><i class="fas fa-heart"></i> 345</span>
+                        <span><i class="fas fa-comment"></i> 67</span>
+                        <span><i class="fas fa-eye"></i> 1.8k</span>
+                    </div>
+                    <button class="btn-small" onclick="viewMemeDetails(5)">View</button>
+                </div>
+            </div>
+            
+            <!-- Meme 6 -->
+            <div class="meme-card">
+                <img src="assets/images/meme6.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/300?text=🔥'">
+                <div class="meme-overlay">
+                    <div class="meme-stats">
+                        <span><i class="fas fa-heart"></i> 678</span>
+                        <span><i class="fas fa-comment"></i> 98</span>
+                        <span><i class="fas fa-eye"></i> 2.9k</span>
+                    </div>
+                    <button class="btn-small" onclick="viewMemeDetails(6)">View</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tab Content - Battles (hidden by default) -->
+    <div class="tab-content" id="battlesTab">
+        <div class="battles-list">
+            <!-- Battle 1 -->
+            <div class="battle-history-card">
+                <div class="battle-history-info">
+                    <span class="battle-topic">#MondayMeltdown</span>
+                    <span class="battle-result win">WON 🏆</span>
+                </div>
+                <div class="battle-history-meta">
+                    <span><i class="fas fa-calendar"></i> 2 days ago</span>
+                    <span><i class="fas fa-vote-yea"></i> 1,234 votes</span>
+                    <span><i class="fas fa-trophy"></i> 500 coins</span>
+                </div>
+            </div>
+            
+            <!-- Battle 2 -->
+            <div class="battle-history-card">
+                <div class="battle-history-info">
+                    <span class="battle-topic">#RelationshipGoals</span>
+                    <span class="battle-result loss">LOST</span>
+                </div>
+                <div class="battle-history-meta">
+                    <span><i class="fas fa-calendar"></i> 5 days ago</span>
+                    <span><i class="fas fa-vote-yea"></i> 876 votes</span>
+                    <span><i class="fas fa-trophy"></i> 100 coins</span>
+                </div>
+            </div>
+            
+            <!-- Battle 3 -->
+            <div class="battle-history-card">
+                <div class="battle-history-info">
+                    <span class="battle-topic">#WorkFromHome</span>
+                    <span class="battle-result win">WON 🏆</span>
+                </div>
+                <div class="battle-history-meta">
+                    <span><i class="fas fa-calendar"></i> 1 week ago</span>
+                    <span><i class="fas fa-vote-yea"></i> 2,345 votes</span>
+                    <span><i class="fas fa-trophy"></i> 1000 coins</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Tab Content - About (hidden by default) -->
+    <div class="tab-content" id="aboutTab">
+        <div class="about-section">
+            <div class="about-item">
+                <h3>Bio</h3>
+                <p id="aboutBio">Meme lover | Battle champion | Professional roaster 🔥</p>
+            </div>
+            
+            <div class="about-item">
+                <h3>Joined</h3>
+                <p><i class="fas fa-calendar"></i> January 2024</p>
+            </div>
+            
+            <div class="about-item">
+                <h3>Location</h3>
+                <p><i class="fas fa-map-marker-alt"></i> India</p>
+            </div>
+            
+            <div class="about-item">
+                <h3>Website</h3>
+                <p><i class="fas fa-globe"></i> <a href="#">memewars.com/user</a></p>
+            </div>
+            
+            <div class="about-item">
+                <h3>Achievements</h3>
+                <div class="achievements-grid">
+                    <div class="achievement">
+                        <span class="achievement-icon">🏆</span>
+                        <span>Battle Champion</span>
+                    </div>
+                    <div class="achievement">
+                        <span class="achievement-icon">🔥</span>
+                        <span>30 Day Streak</span>
+                    </div>
+                    <div class="achievement">
+                        <span class="achievement-icon">💎</span>
+                        <span>Diamond League</span>
+                    </div>
+                    <div class="achievement">
+                        <span class="achievement-icon">⭐</span>
+                        <span>Top Creator</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (!auth.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    loadUserProfile();
+    loadUserMemes();
+});
+
+function loadUserProfile() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('profileUsername').textContent = `@${user.username}`;
+    }
+}
+
+function loadUserMemes() {
+    // Memes load karne ka code
+    console.log('Loading memes...');
+}
+
+// 🔥 YEH NAYA FUNCTION - MEME DETAILS WALA
+function viewMemeDetails(memeId) {
+    window.location.href = `meme-details.html?id=${memeId}`;
+}
+
+// 🔥 YEH BHI NAYA - LIKES/COMMENTS KE LIYE
+function viewMemeStats(memeId, type) {
+    window.location.href = `meme-details.html?id=${memeId}&tab=${type}`;
+}
+
+// Purane function ko comment kar do ya hata do
+// function viewMeme(memeId) {
+//     window.location.href = `create-meme.html?id=${memeId}`;
+// }
+
+function editProfile() {
+    window.location.href = 'settings.html';
+}
+
+function changeAvatar() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    
+    input.onchange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('profileAvatar').src = e.target.result;
+                showNotification('Avatar updated!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+    
+    input.click();
+}
+
+function logout() {
+    auth.logout();
+}
+</script>
+
+</body>
+</html>

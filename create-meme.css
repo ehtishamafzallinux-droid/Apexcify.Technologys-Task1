@@ -1,0 +1,360 @@
+/* css/create-meme.css */
+.create-meme {
+    max-width: 1400px;
+    margin: 100px auto 50px;
+    padding: 0 20px;
+}
+
+.create-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.create-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.create-header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.1rem;
+}
+
+.create-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .create-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Templates Sidebar */
+.templates-sidebar {
+    background: rgba(0,0,0,0.2);
+    padding: 20px;
+    height: calc(100vh - 150px);
+    overflow-y: auto;
+}
+
+.templates-sidebar h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.template-categories {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    padding: 8px 15px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border-color: transparent;
+}
+
+.templates-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.template-item {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.template-item:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.1);
+}
+
+.template-item.selected {
+    border-color: #f5576c;
+}
+
+.template-item img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.template-info {
+    padding: 10px;
+}
+
+.template-name {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.template-uses {
+    display: block;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+}
+
+.upload-custom {
+    margin-top: 20px;
+}
+
+/* Editor Main */
+.editor-main {
+    padding: 20px;
+}
+
+.editor-main h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+/* Meme Canvas */
+.meme-canvas {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 30px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.meme-canvas img {
+    width: 100%;
+    display: block;
+}
+
+.text-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: Impact, sans-serif;
+    font-size: 40px;
+    font-weight: normal;
+    color: white;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #000, -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000;
+    padding: 10px;
+    cursor: text;
+    outline: none;
+    word-wrap: break-word;
+}
+
+.text-overlay.top-text {
+    top: 20px;
+}
+
+.text-overlay.bottom-text {
+    bottom: 20px;
+}
+
+/* Text Controls */
+.text-controls {
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.control-group {
+    margin-bottom: 15px;
+}
+
+.control-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.8);
+}
+
+.control-group input[type="text"],
+.control-group select {
+    width: 100%;
+    padding: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+}
+
+.control-group input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+.control-group input[type="color"] {
+    width: 100%;
+    height: 40px;
+    cursor: pointer;
+}
+
+.control-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.style-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.style-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.style-btn:hover,
+.style-btn.active {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border-color: transparent;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(10px);
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.modal-header h3 {
+    font-size: 1.5rem;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.modal-footer {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.modal-footer button {
+    flex: 1;
+}
+
+/* Scrollbar */
+.templates-sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.templates-sidebar::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+}
+
+.templates-sidebar::-webkit-scrollbar-thumb {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border-radius: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .create-header h1 {
+        font-size: 2rem;
+    }
+    
+    .templates-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .control-row {
+        grid-template-columns: 1fr;
+    }
+}

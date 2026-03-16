@@ -1,0 +1,383 @@
+/* css/search.css */
+.search-page {
+    max-width: 1000px;
+    margin: 100px auto 50px;
+    padding: 0 20px;
+}
+
+.search-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.search-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.search-header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.1rem;
+}
+
+/* Search Container */
+.search-container {
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    padding: 5px 20px;
+    margin-bottom: 20px;
+}
+
+.search-box i {
+    color: rgba(255,255,255,0.5);
+    font-size: 1.2rem;
+}
+
+.search-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 15px 0;
+    color: white;
+    font-size: 1.1rem;
+}
+
+.search-box input:focus {
+    outline: none;
+}
+
+.search-box input::placeholder {
+    color: rgba(255,255,255,0.5);
+}
+
+.btn-clear {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: none;
+}
+
+.btn-clear:hover {
+    color: white;
+}
+
+/* Filters */
+.search-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border-color: transparent;
+}
+
+/* Recent Searches */
+.recent-searches {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.recent-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.recent-header h3 {
+    font-size: 1.2rem;
+    color: #f3ec78;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-text:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.recent-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.recent-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.recent-item:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.recent-item i {
+    color: rgba(255,255,255,0.5);
+}
+
+.recent-item span {
+    flex: 1;
+    color: rgba(255,255,255,0.9);
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-remove:hover {
+    color: #ef4444;
+}
+
+/* Results Container */
+.results-container {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.result-section {
+    margin-bottom: 30px;
+}
+
+.result-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.result-count {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    font-weight: normal;
+}
+
+/* User Results */
+.users-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.user-result {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.user-result:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(10px);
+}
+
+.user-avatar .avatar-placeholder {
+    width: 60px;
+    height: 60px;
+    font-size: 1.8rem;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.user-info p {
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+}
+
+.btn-follow {
+    padding: 8px 20px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-follow.following {
+    background: #10b981;
+}
+
+.btn-follow:hover {
+    transform: scale(1.05);
+}
+
+/* Meme Results */
+.memes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.meme-result {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.meme-result:hover {
+    transform: scale(1.05);
+}
+
+.meme-result img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.meme-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    color: white;
+}
+
+.meme-title {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.meme-stats {
+    font-size: 0.8rem;
+    color: #f3ec78;
+}
+
+/* Battle Results */
+.battles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.battle-result {
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.battle-result:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(10px);
+}
+
+.battle-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.battle-info h4 {
+    font-size: 1.2rem;
+}
+
+.battle-status {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.battle-status.live {
+    background: #ef4444;
+    animation: pulse 1.5s infinite;
+}
+
+.battle-status.trending {
+    background: #f59e0b;
+}
+
+.battle-participants {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: rgba(255,255,255,0.8);
+    font-size: 0.95rem;
+}
+
+.battle-votes {
+    color: #f3ec78;
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .memes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .user-result {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .battle-participants {
+        flex-direction: column;
+        gap: 5px;
+        align-items: flex-start;
+    }
+}

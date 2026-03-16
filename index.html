@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - India's Biggest Meme Battle Arena</title>
+    
+    <!-- CSS Files - YEH PATHS SAHI KARO -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="active">Home</a>
+            <a href="#battles">Battles</a>
+            <a href="#leaderboard">Leaderboard</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <button class="btn-secondary" onclick="window.location.href='login.html'">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+            <button class="btn-primary" onclick="window.location.href='login.html#signup'">
+                <i class="fas fa-sword"></i> Join Battle
+            </button>
+        </div>
+        
+        <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 🏠 HERO SECTION -->
+<section id="home" class="hero">
+    <div class="floating-memes">
+        <div class="floating-meme meme-1">😂</div>
+        <div class="floating-meme meme-2">🤣</div>
+        <div class="floating-meme meme-3">😭</div>
+        <div class="floating-meme meme-5">😤</div>
+        <div class="floating-meme meme-6">💀</div>
+    </div>
+    
+    <div class="hero-content">
+        <div class="live-badge pulse">
+            <span class="dot"></span>
+            <span>🔴 LIVE: 1,234 Battles Ongoing</span>
+        </div>
+        
+        <h1 class="glitch-text" data-text="Fight With Memes">
+            Fight With <span class="gradient-text">Memes</span>
+        </h1>
+        
+        <div class="typing-container">
+            <p class="typing-effect">Create. Battle. Win. Repeat.</p>
+        </div>
+        
+        <p class="hero-description">
+            Join India's biggest meme battle arena. Create memes, 
+            battle with creators, win exciting rewards & become famous!
+        </p>
+        
+        <div class="stats-counter">
+            <div class="stat-item">
+                <span class="counter" data-target="50000">0</span><span>+</span>
+                <p>Active Memers</p>
+            </div>
+            <div class="stat-item">
+                <span class="counter" data-target="100000">0</span><span>+</span>
+                <p>Battles Fought</p>
+            </div>
+            <div class="stat-item">
+                <span class="counter" data-target="1000000">0</span><span>+</span>
+                <p>LOL Coins Given</p>
+            </div>
+        </div>
+        
+        <div class="hero-buttons">
+            <button class="btn-primary btn-large pulse-button" onclick="window.location.href='battle-page.html'">
+                <i class="fas fa-sword"></i> Start Battling
+            </button>
+            <button class="btn-secondary btn-large" onclick="scrollToBattles()">
+                <i class="fas fa-play"></i> Watch Demo
+            </button>
+        </div>
+        
+        <div class="trust-badges">
+            <span><i class="fas fa-shield-alt"></i> Safe & Fun</span>
+            <span><i class="fas fa-users"></i> 50K+ Community</span>
+            <span><i class="fas fa-trophy"></i> Real Prizes</span>
+        </div>
+    </div>
+    
+    <div class="hero-image">
+        <img src="assets/images/hero-page.jpg" 
+             onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22500%22%20height%3D%22400%22%20viewBox%3D%220%200%20500%20400%22%3E%3Crect%20width%3D%22500%22%20height%3D%22400%22%20fill%3D%22%23f5576c%22%2F%3E%3Ctext%20x%3D%22250%22%20y%3D%22200%22%20font-size%3D%2250%22%20text-anchor%3D%22middle%22%20fill%3D%22white%22%3E😂%20Meme%20Battle%3C%2Ftext%3E%3C%2Fsvg%3E'" 
+             alt="Meme Battle" 
+             class="float-animation">
+        <div class="floating-card card-1">
+            <i class="fas fa-crown"></i> #1 Memer
+        </div>
+        <div class="floating-card card-2">
+            <i class="fas fa-fire"></i> 1.2M Votes
+        </div>
+    </div>
+</section>
+
+<!-- ⚔️ LIVE BATTLES SECTION -->
+<section id="battles" class="live-battles">
+    <div class="section-header">
+        <span class="section-badge">🔥 HOT RIGHT NOW</span>
+        <h2 class="gradient-text">Live Battles</h2>
+        <p>Join real-time meme battles and vote for your favorite</p>
+    </div>
+    
+    <div class="battle-filters">
+        <button class="filter-btn active" onclick="filterBattles('all')">All</button>
+        <button class="filter-btn" onclick="filterBattles('trending')">Trending</button>
+        <button class="filter-btn" onclick="filterBattles('new')">New</button>
+        <button class="filter-btn" onclick="filterBattles('ending')">Ending Soon</button>
+    </div>
+    
+    <div class="battle-cards">
+        <!-- Battle Card 1 -->
+        <div class="battle-card hover-3d" data-category="trending">
+            <div class="battle-status live">🔴 LIVE</div>
+            <div class="battle-topic">
+                <i class="fas fa-hashtag"></i> MondayMeltdown
+            </div>
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/avatars/avatar1.jpg" alt="Meme 1" 
+                         onerror="this.src='https://via.placeholder.com/150?text=😂'">
+                    <span class="vs-badge">VS</span>
+                    <img src="assets/images/avatars/avatar2.jpg" alt="Meme 2"
+                         onerror="this.src='https://via.placeholder.com/150?text=🤣'">
+                </div>
+            </div>
+            <div class="battle-info">
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <span class="voter-count">1,234</span> voting
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="time-left">5:30</span> left
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 65%">
+                    <span class="progress-text">65%</span>
+                </div>
+            </div>
+            <div class="battle-creator">
+                <img src="assets/images/avatars/creator1.jpg" alt="Creator" class="mini-avatar"
+                     onerror="this.src='https://via.placeholder.com/30?text=👤'">
+                <span>Created by @memeKing</span>
+            </div>
+            <button class="btn-primary btn-full" onclick="joinBattle(1)">
+                <i class="fas fa-vote-yea"></i> Vote Now
+            </button>
+        </div>
+        
+        <!-- Battle Card 2 -->
+        <div class="battle-card hover-3d" data-category="trending">
+            <div class="battle-status trending">🔥 TRENDING</div>
+            <div class="battle-topic">
+                <i class="fas fa-hashtag"></i> RelationshipGoals
+            </div>
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/avatars/avatar3.jpg" alt="Meme 3"
+                         onerror="this.src='https://via.placeholder.com/150?text=😭'">
+                    <span class="vs-badge">VS</span>
+                    <img src="assets/images/avatars/avatar4.jpg" alt="Meme 4"
+                         onerror="this.src='https://via.placeholder.com/150?text=😤'">
+                </div>
+            </div>
+            <div class="battle-info">
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <span class="voter-count">2,567</span> voting
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="time-left">12:15</span> left
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 45%">
+                    <span class="progress-text">45%</span>
+                </div>
+            </div>
+            <div class="battle-creator">
+                <img src="assets/images/avatars/creator2.jpg" alt="Creator" class="mini-avatar"
+                     onerror="this.src='https://via.placeholder.com/30?text=👤'">
+                <span>Created by @roastQueen</span>
+            </div>
+            <button class="btn-primary btn-full" onclick="joinBattle(2)">
+                <i class="fas fa-vote-yea"></i> Vote Now
+            </button>
+        </div>
+        
+        <!-- Battle Card 3 -->
+        <div class="battle-card hover-3d" data-category="new">
+            <div class="battle-status new">🆕 NEW</div>
+            <div class="battle-topic">
+                <i class="fas fa-hashtag"></i> WorkFromHome
+            </div>
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/avatars/avatar5.jpg" alt="Meme 5"
+                         onerror="this.src='https://via.placeholder.com/150?text=💻'">
+                    <span class="vs-badge">VS</span>
+                    <img src="assets/images/avatars/avatar6.jpg" alt="Meme 6"
+                         onerror="this.src='https://via.placeholder.com/150?text=🏠'">
+                </div>
+            </div>
+            <div class="battle-info">
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <span class="voter-count">567</span> voting
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="time-left">25:45</span> left
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 30%">
+                    <span class="progress-text">30%</span>
+                </div>
+            </div>
+            <div class="battle-creator">
+                <img src="assets/images/avatars/avatar7.jpg" alt="Creator" class="mini-avatar"
+                     onerror="this.src='https://via.placeholder.com/30?text=👤'">
+                <span>Created by @comicBaba</span>
+            </div>
+            <button class="btn-primary btn-full" onclick="joinBattle(3)">
+                <i class="fas fa-vote-yea"></i> Vote Now
+            </button>
+        </div>
+        
+        <!-- Battle Card 4 -->
+        <div class="battle-card hover-3d" data-category="ending">
+            <div class="battle-status ending">⏳ ENDING SOON</div>
+            <div class="battle-topic">
+                <i class="fas fa-hashtag"></i> ExamsVsLife
+            </div>
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/avatars/avatar7.jpg" alt="Meme 7"
+                         onerror="this.src='https://via.placeholder.com/150?text=📚'">
+                    <span class="vs-badge">VS</span>
+                    <img src="assets/images/avatars/avatar8.jpg" alt="Meme 8"
+                         onerror="this.src='https://via.placeholder.com/150?text=🎮'">
+                </div>
+            </div>
+            <div class="battle-info">
+                <div class="info-item">
+                    <i class="fas fa-users"></i>
+                    <span class="voter-count">3,789</span> voting
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <span class="time-left">2:30</span> left
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress" style="width: 82%">
+                    <span class="progress-text">82%</span>
+                </div>
+            </div>
+            <div class="battle-creator">
+                <img src="assets/images/avatars/avatar4.jpg" alt="Creator" class="mini-avatar"
+                     onerror="this.src='https://via.placeholder.com/30?text=👤'">
+                <span>Created by @studentLife</span>
+            </div>
+            <button class="btn-primary btn-full" onclick="joinBattle(4)">
+                <i class="fas fa-vote-yea"></i> Vote Now
+            </button>
+        </div>
+    </div>
+    
+    <div class="view-all">
+        <button class="btn-secondary" onclick="window.location.href='battle-page.html'">
+            View All Battles <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+</section>
+
+<!-- 🏆 LEADERBOARD PREVIEW -->
+<section class="leaderboard-preview">
+    <div class="section-header">
+        <span class="section-badge">🏆 TOP CREATORS</span>
+        <h2 class="gradient-text">Leaderboard</h2>
+        <p>Meet the legends of MemeWars</p>
+    </div>
+    
+    <div class="leaderboard-grid">
+        <!-- Rank 1 -->
+        <div class="rank-card gold slide-in">
+            <div class="rank-badge">👑</div>
+            <div class="rank-number">1</div>
+            <img src="assets/images/avatars/avatar1.jpg" alt="User" class="rank-avatar"
+                 onerror="this.src='https://via.placeholder.com/60?text=👤'">
+            <div class="rank-info">
+                <h3>@memeKing</h3>
+                <div class="rank-stats">
+                    <span><i class="fas fa-trophy"></i> 50K wins</span>
+                    <span><i class="fas fa-fire"></i> 1.2M votes</span>
+                </div>
+            </div>
+            <div class="rank-points">1.2M <span>pts</span></div>
+        </div>
+        
+        <!-- Rank 2 -->
+        <div class="rank-card silver slide-in">
+            <div class="rank-badge">⭐</div>
+            <div class="rank-number">2</div>
+            <img src="assets/images/avatars/avatar2.jpg" alt="User" class="rank-avatar"
+                 onerror="this.src='https://via.placeholder.com/60?text=👤'">
+            <div class="rank-info">
+                <h3>@roastQueen</h3>
+                <div class="rank-stats">
+                    <span><i class="fas fa-trophy"></i> 45K wins</span>
+                    <span><i class="fas fa-fire"></i> 980K votes</span>
+                </div>
+            </div>
+            <div class="rank-points">980K <span>pts</span></div>
+        </div>
+        
+        <!-- Rank 3 -->
+        <div class="rank-card bronze slide-in">
+            <div class="rank-badge">💫</div>
+            <div class="rank-number">3</div>
+            <img src="assets/images/avatars/avatar3.jpg" alt="User" class="rank-avatar"
+                 onerror="this.src='https://via.placeholder.com/60?text=👤'">
+            <div class="rank-info">
+                <h3>@comicBaba</h3>
+                <div class="rank-stats">
+                    <span><i class="fas fa-trophy"></i> 40K wins</span>
+                    <span><i class="fas fa-fire"></i> 890K votes</span>
+                </div>
+            </div>
+            <div class="rank-points">890K <span>pts</span></div>
+        </div>
+    </div>
+    
+    <div class="view-all">
+        <button class="btn-primary" onclick="window.location.href='leaderboard.html'">
+            View Full Leaderboard <i class="fas fa-chart-line"></i>
+        </button>
+    </div>
+</section>
+
+<!-- 🎨 FEATURES SECTION -->
+<section class="features">
+    <div class="section-header">
+        <span class="section-badge">⚡ WHY CHOOSE US</span>
+        <h2 class="gradient-text">Features That Make Us Different</h2>
+        <p>Everything you need to become a meme legend</p>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon-wrapper">
+                <div class="feature-icon">⚔️</div>
+            </div>
+            <h3>Real-time Battles</h3>
+            <p>Fight 1v1 with memers worldwide in real-time. Watch votes update instantly!</p>
+            <div class="feature-stats">
+                <span>⚡ 0.5s latency</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon-wrapper">
+                <div class="feature-icon">💰</div>
+            </div>
+            <h3>Win Real Rewards</h3>
+            <p>Earn LOL Coins, rare badges, Amazon vouchers and cash prizes!</p>
+            <div class="feature-stats">
+                <span>🎁 ₹50K+ given monthly</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon-wrapper">
+                <div class="feature-icon">🚀</div>
+            </div>
+            <h3>Instant Fame</h3>
+            <p>Get featured on our homepage and gain thousands of followers overnight!</p>
+            <div class="feature-stats">
+                <span>⭐ 100+ featured creators</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon-wrapper">
+                <div class="feature-icon">🤖</div>
+            </div>
+            <h3>AI Moderation</h3>
+            <p>Safe environment with smart AI that removes toxic content instantly.</p>
+            <div class="feature-stats">
+                <span>🛡️ 99.9% safe content</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon-wrapper">
+                <div class="feature-icon">📊</div>
+            </div>
+            <h3>Detailed Analytics</h3>
+            <p>Track your meme performance, votes, and growth with detailed insights.</p>
+            <div class="feature-stats">
+                <span>📈 Real-time stats</span>
+            </div>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon-wrapper">
+                <div class="feature-icon">👥</div>
+            </div>
+            <h3>Community</h3>
+            <p>Join a family of 50,000+ memers. Share, learn, and grow together.</p>
+            <div class="feature-stats">
+                <span>💬 Active Discord</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 📱 HOW IT WORKS -->
+<section class="how-it-works">
+    <div class="section-header">
+        <span class="section-badge">📱 SIMPLE STEPS</span>
+        <h2 class="gradient-text">How MemeWars Works</h2>
+        <p>Start your journey in 3 simple steps</p>
+    </div>
+    
+    <div class="steps-container">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-icon">📝</div>
+            <h3>Create Account</h3>
+            <p>Sign up with email or mobile. It's free and takes 30 seconds!</p>
+            <div class="step-time">⏱️ 30 sec</div>
+        </div>
+        
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-icon">🎨</div>
+            <h3>Make Memes</h3>
+            <p>Use our templates or upload your own. Add text and effects.</p>
+            <div class="step-time">⏱️ 2 min</div>
+        </div>
+        
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-icon">⚔️</div>
+            <h3>Join Battles</h3>
+            <p>Enter battles, vote on memes, and win exciting rewards!</p>
+            <div class="step-time">⏱️ Instant</div>
+        </div>
+    </div>
+</section>
+
+<!-- 🎪 TESTIMONIALS -->
+<section class="testimonials">
+    <div class="section-header">
+        <span class="section-badge">💬 COMMUNITY LOVE</span>
+        <h2 class="gradient-text">What Memers Say</h2>
+        <p>Join 50,000+ happy creators</p>
+    </div>
+    
+    <div class="testimonial-slider">
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+                <i class="fas fa-quote-left"></i>
+                <p>"MemeWars changed my life! Won ₹10,000 in my first month and got 50K followers!"</p>
+            </div>
+            <div class="testimonial-author">
+                <img src="assets/images/avatars/testimonial1.jpg" alt="User"
+                     onerror="this.src='https://via.placeholder.com/50?text=👤'">
+                <div class="author-info">
+                    <h4>@memeKing</h4>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <span>Diamond League</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+                <i class="fas fa-quote-left"></i>
+                <p>"Best platform for meme creators! The battles are so addictive and fun!"</p>
+            </div>
+            <div class="testimonial-author">
+                <img src="assets/images/avatars/avatar2.jpg" alt="User"
+                     onerror="this.src='https://via.placeholder.com/50?text=👤'">
+                <div class="author-info">
+                    <h4>@roastQueen</h4>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <span>Gold League</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="testimonial-card">
+            <div class="testimonial-content">
+                <i class="fas fa-quote-left"></i>
+                <p>"Made so many friends here! The community is super supportive and funny!"</p>
+            </div>
+            <div class="testimonial-author">
+                <img src="assets/images/avatars/avatar3.jpg" alt="User"
+                     onerror="this.src='https://via.placeholder.com/50?text=👤'">
+                <div class="author-info">
+                    <h4>@comicBaba</h4>
+                    <div class="rating">⭐⭐⭐⭐⭐</div>
+                    <span>Silver League</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 📞 CTA SECTION -->
+<section class="cta-section">
+    <div class="cta-content">
+        <h2>Ready to Become a Meme Legend?</h2>
+        <p>Join 50,000+ creators and start your journey today!</p>
+        <div class="cta-stats">
+            <div class="cta-stat">
+                <span class="counter" data-target="50000">0</span><span>+</span>
+                <p>Creators</p>
+            </div>
+            <div class="cta-stat">
+                <span class="counter" data-target="100000">0</span><span>+</span>
+                <p>Battles</p>
+            </div>
+            <div class="cta-stat">
+                <span class="counter" data-target="1000000">0</span><span>+</span>
+                <p>Votes</p>
+            </div>
+        </div>
+        <div class="cta-buttons">
+            <button class="btn-primary btn-large pulse-button" onclick="window.location.href='login.html#signup'">
+                <i class="fas fa-rocket"></i> Create Free Account
+            </button>
+            <button class="btn-secondary btn-large" onclick="window.location.href='battle-page.html'">
+                <i class="fas fa-eye"></i> Watch Battles
+            </button>
+        </div>
+        <p class="no-credit">✨ No credit card required • Free forever</p>
+    </div>
+</section>
+
+<!-- 👣 FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3 class="gradient-text">🎭 MemeWars</h3>
+            <p>India's biggest meme battle platform. Create, battle, and win!</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#battles">Battles</a></li>
+                <li><a href="#leaderboard">Leaderboard</a></li>
+                <li><a href="create-meme.html">Create Meme</a></li>
+                <li><a href="about.html">About Us</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Support</h4>
+            <ul>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="terms.html">Terms of Use</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="guidelines.html">Community Guidelines</a></li>
+            </ul>
+        </div>
+        
+        <div class="footer-section">
+            <h4>Download App</h4>
+            <p>Get the app for better experience</p>
+            <div class="app-buttons">
+                <button class="app-btn">
+                    <i class="fab fa-google-play"></i> Google Play
+                </button>
+                <button class="app-btn">
+                    <i class="fab fa-apple"></i> App Store
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="footer-bottom-content">
+            <p>© 2024 MemeWars. All rights reserved. Made with ❤️ in India</p>
+            <div class="footer-links">
+                <a href="terms.html">Terms</a>
+                <a href="privacy.html">Privacy</a>
+                <a href="cookies.html">Cookies</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript Files -->
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+
+</body>
+</html>

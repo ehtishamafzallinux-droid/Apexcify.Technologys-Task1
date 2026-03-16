@@ -1,0 +1,375 @@
+/* css/profile.css */
+.profile {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 0 20px;
+}
+
+/* Cover Photo */
+.profile-cover {
+    height: 300px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border-radius: 20px;
+    position: relative;
+    margin-bottom: 80px;
+    overflow: hidden;
+}
+
+.cover-actions {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+}
+
+/* Profile Info */
+.profile-info {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    position: relative;
+    margin-top: -100px;
+}
+
+.profile-avatar img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 4px solid white;
+    background: #764ba2;
+    object-fit: cover;
+}
+
+.edit-avatar {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border: none;
+    border-radius: 50%;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.edit-avatar:hover {
+    transform: scale(1.1);
+}
+
+.profile-details {
+    flex: 1;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.profile-header h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+.profile-header p {
+    color: rgba(255,255,255,0.8);
+}
+
+/* Profile Stats */
+.profile-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+    cursor: pointer;
+    padding: 10px 20px;
+    border-radius: 10px;
+    transition: background 0.3s;
+}
+
+.stat:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.stat span {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #f3ec78;
+}
+
+.stat p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.9rem;
+}
+
+/* Badges */
+.profile-badges {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.badge {
+    padding: 5px 15px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    font-size: 0.9rem;
+    cursor: help;
+}
+
+/* Tabs */
+.profile-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tab-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+.tab-btn.active {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    color: white;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.5s;
+}
+
+/* Memes Grid */
+.memes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.meme-card {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    aspect-ratio: 1;
+    cursor: pointer;
+}
+
+.meme-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.meme-card:hover img {
+    transform: scale(1.1);
+}
+
+.meme-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(transparent, rgba(0,0,0,0.9));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.meme-card:hover .meme-overlay {
+    opacity: 1;
+}
+
+.meme-stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.meme-stats span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+}
+
+/* Battles History */
+.battles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.battle-history-card {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    transition: all 0.3s;
+}
+
+.battle-history-card:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(10px);
+}
+
+.battle-history-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.battle-history-meta {
+    display: flex;
+    gap: 20px;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+    flex-wrap: wrap;
+}
+
+.battle-history-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* About Section */
+.about-section {
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.about-item {
+    margin-bottom: 30px;
+}
+
+.about-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #f3ec78;
+}
+
+.about-item p {
+    color: rgba(255,255,255,0.9);
+    line-height: 1.6;
+}
+
+.about-item a {
+    color: white;
+    text-decoration: none;
+}
+
+.about-item a:hover {
+    text-decoration: underline;
+}
+
+/* Achievements */
+.achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+}
+
+.achievement {
+    background: rgba(255,255,255,0.05);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.achievement:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-5px);
+}
+
+.achievement-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-info {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .profile-avatar {
+        margin-top: -50px;
+    }
+    
+    .profile-header {
+        flex-direction: column;
+    }
+    
+    .profile-stats {
+        justify-content: center;
+    }
+    
+    .profile-tabs {
+        justify-content: center;
+    }
+    
+    .memes-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

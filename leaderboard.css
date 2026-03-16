@@ -1,0 +1,352 @@
+/* css/leaderboard.css */
+.leaderboard {
+    max-width: 1000px;
+    margin: 100px auto 50px;
+    padding: 0 20px;
+}
+
+/* Header */
+.leaderboard-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.leaderboard-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.leaderboard-header p {
+    color: rgba(255,255,255,0.8);
+    font-size: 1.1rem;
+}
+
+/* Time Filters */
+.time-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 25px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 0.95rem;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border-color: transparent;
+}
+
+/* Podium */
+.podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+
+.podium-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 30px 20px;
+    text-align: center;
+    position: relative;
+    flex: 0 1 200px;
+}
+
+.podium-card.first {
+    transform: scale(1.1);
+    background: linear-gradient(45deg, rgba(243, 236, 120, 0.2), rgba(245, 87, 108, 0.2));
+    border-color: #f3ec78;
+    order: 2;
+}
+
+.podium-card.second {
+    order: 1;
+}
+
+.podium-card.third {
+    order: 3;
+}
+
+.podium-rank {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    border: 2px solid white;
+}
+
+.crown {
+    position: absolute;
+    top: -20px;
+    right: 0;
+    font-size: 2rem;
+}
+
+.podium-avatar {
+    margin-bottom: 15px;
+}
+
+.avatar-placeholder {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    margin: 0 auto 10px;
+    border: 3px solid white;
+}
+
+.medal {
+    font-size: 1.8rem;
+    margin-top: -10px;
+}
+
+.podium-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.podium-stats {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.8);
+}
+
+.podium-stats span {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Leaderboard Table */
+.leaderboard-table {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px 120px 100px;
+    padding: 15px 20px;
+    background: rgba(0,0,0,0.2);
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 200px 120px 100px;
+    padding: 15px 20px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.3s;
+}
+
+.table-row:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+/* Rank Column */
+.rank-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rank-badge {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.rank-badge.gold {
+    background: rgba(243, 236, 120, 0.2);
+    color: #f3ec78;
+    border: 1px solid #f3ec78;
+}
+
+.rank-badge.silver {
+    background: rgba(156, 163, 175, 0.2);
+    color: #9ca3af;
+    border: 1px solid #9ca3af;
+}
+
+.rank-badge.bronze {
+    background: rgba(180, 83, 9, 0.2);
+    color: #b45309;
+    border: 1px solid #b45309;
+}
+
+.rank-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+}
+
+/* User Column */
+.user-col {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.user-avatar {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border: 2px solid white;
+}
+
+.user-info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 3px;
+}
+
+.user-title {
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 50px;
+}
+
+/* Stats Column */
+.stats-col {
+    display: flex;
+    gap: 15px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.9);
+}
+
+.stat-item i {
+    color: #f3ec78;
+    font-size: 0.8rem;
+}
+
+/* Points Column */
+.points-col {
+    text-align: right;
+}
+
+.points {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #f3ec78;
+}
+
+/* Action Column */
+.action-col {
+    text-align: center;
+}
+
+.btn-follow {
+    padding: 6px 15px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-follow:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .podium {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .podium-card {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .podium-card.first {
+        order: 1;
+    }
+    
+    .podium-card.second {
+        order: 2;
+    }
+    
+    .podium-card.third {
+        order: 3;
+    }
+    
+    .table-header {
+        display: none;
+    }
+    
+    .table-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        position: relative;
+        padding-left: 60px;
+    }
+    
+    .table-row .rank-col {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+    
+    .stats-col {
+        flex-wrap: wrap;
+    }
+}

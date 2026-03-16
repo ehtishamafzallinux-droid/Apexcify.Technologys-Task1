@@ -1,0 +1,502 @@
+<!-- create-meme.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Create Meme</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/create-meme.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome - FIX KIYA -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>  <!-- FIX KIYA -->
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="create-meme.html" class="active">Create</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 🎨 CREATE MEME SECTION -->
+<section class="create-meme">
+    <div class="create-header">
+        <h1 class="gradient-text">🎨 Create Your Meme</h1>
+        <p>Make an epic meme and join the battle!</p>
+    </div>
+    
+    <div class="create-container">
+        <!-- Left Side - Templates -->
+        <div class="templates-sidebar">
+            <h3><i class="fas fa-images"></i> Templates</h3>
+            
+            <div class="template-categories">
+                <button class="category-btn active" onclick="filterTemplates('all')">All</button>
+                <button class="category-btn" onclick="filterTemplates('popular')">Popular</button>
+                <button class="category-btn" onclick="filterTemplates('new')">New</button>
+                <button class="category-btn" onclick="filterTemplates('trending')">Trending</button>
+            </div>
+            
+            <div class="templates-grid" id="templatesGrid">
+                <!-- Template 1 - FIX KIYA -->
+                <div class="template-item" onclick="selectTemplate(1)">
+                    <img src="assets/images/templates/template1.jpg" 
+                         onerror="this.src='https://placehold.co/300x300/f5576c/white?text=Template+1'"
+                         alt="Template 1">
+                    <div class="template-info">
+                        <span class="template-name">Drake Hotline</span>
+                        <span class="template-uses">234K uses</span>
+                    </div>
+                </div>
+                
+                <!-- Template 2 -->
+                <div class="template-item" onclick="selectTemplate(2)">
+                    <img src="assets/images/templates/template2.jpg" alt="Template 2" 
+                         onerror="this.src='https://placehold.co/300x300/764ba2/white?text=Template+2'">
+                    <div class="template-info">
+                        <span class="template-name">Disaster Girl</span>
+                        <span class="template-uses">189K uses</span>
+                    </div>
+                </div>
+                
+                <!-- Template 3 -->
+                <div class="template-item" onclick="selectTemplate(3)">
+                    <img src="assets/images/templates/template3.jpg" alt="Template 3" 
+                         onerror="this.src='https://placehold.co/300x300/f093fb/white?text=Template+3'">
+                    <div class="template-info">
+                        <span class="template-name">Distracted BF</span>
+                        <span class="template-uses">156K uses</span>
+                    </div>
+                </div>
+                
+                <!-- Template 4 -->
+                <div class="template-item" onclick="selectTemplate(4)">
+                    <img src="assets/images/templates/template4.jpg" alt="Template 4" 
+                         onerror="this.src='https://placehold.co/300x300/f5576c/white?text=Template+4'">
+                    <div class="template-info">
+                        <span class="template-name">Woman Yelling</span>
+                        <span class="template-uses">145K uses</span>
+                    </div>
+                </div>
+                
+                <!-- Template 5 -->
+                <div class="template-item" onclick="selectTemplate(5)">
+                    <img src="assets/images/templates/template5.jpg" alt="Template 5" 
+                         onerror="this.src='https://placehold.co/300x300/764ba2/white?text=Template+5'">
+                    <div class="template-info">
+                        <span class="template-name">Mocking Sponge</span>
+                        <span class="template-uses">134K uses</span>
+                    </div>
+                </div>
+                
+                <!-- Template 6 -->
+                <div class="template-item" onclick="selectTemplate(6)">
+                    <img src="assets/images/templates/template6.jpg" alt="Template 6" 
+                         onerror="this.src='https://placehold.co/300x300/f093fb/white?text=Template+6'">
+                    <div class="template-info">
+                        <span class="template-name">Change My Mind</span>
+                        <span class="template-uses">123K uses</span>
+                    </div>
+                </div>
+                
+                <!-- Template 7 -->
+                <div class="template-item" onclick="selectTemplate(7)">
+                    <img src="assets/images/templates/template7.jpg" alt="Template 7" 
+                         onerror="this.src='https://placehold.co/300x300/f5576c/white?text=Template+7'">
+                    <div class="template-info">
+                        <span class="template-name">Expanding Brain</span>
+                        <span class="template-uses">112K uses</span>
+                    </div>
+                </div>
+                
+                <!-- Template 8 -->
+                <div class="template-item" onclick="selectTemplate(8)">
+                    <img src="assets/images/templates/template8.jpg" alt="Template 8" 
+                         onerror="this.src='https://placehold.co/300x300/764ba2/white?text=Template+8'">
+                    <div class="template-info">
+                        <span class="template-name">Two Buttons</span>
+                        <span class="template-uses">98K uses</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Upload Custom -->
+            <div class="upload-custom">
+                <button class="btn-secondary btn-full" onclick="uploadCustomImage()">
+                    <i class="fas fa-upload"></i> Upload Custom Image
+                </button>
+            </div>
+        </div>
+        
+        <!-- Right Side - Editor -->
+        <div class="editor-main">
+            <h3><i class="fas fa-edit"></i> Meme Editor</h3>
+            
+            <!-- Canvas -->
+            <div class="meme-canvas" id="memeCanvas">
+                <img id="memePreview" src="assets/images/templates/template1.jpg" alt="Meme Preview" 
+                     onerror="this.src='https://placehold.co/500x400/764ba2/white?text=Select+a+template'">
+                <div class="text-overlay top-text" id="topText" contenteditable="true" oninput="updateText('top')">TOP TEXT</div>
+                <div class="text-overlay bottom-text" id="bottomText" contenteditable="true" oninput="updateText('bottom')">BOTTOM TEXT</div>
+            </div>
+            
+            <!-- Text Controls -->
+            <div class="text-controls">
+                <div class="control-group">
+                    <label>Top Text</label>
+                    <input type="text" id="topTextInput" placeholder="Enter top text" value="TOP TEXT" oninput="syncTextInput('top')">
+                </div>
+                
+                <div class="control-group">
+                    <label>Bottom Text</label>
+                    <input type="text" id="bottomTextInput" placeholder="Enter bottom text" value="BOTTOM TEXT" oninput="syncTextInput('bottom')">
+                </div>
+                
+                <div class="control-row">
+                    <div class="control-group">
+                        <label>Font Size</label>
+                        <input type="range" id="fontSize" min="20" max="80" value="40" oninput="updateFontSize()">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Text Color</label>
+                        <input type="color" id="textColor" value="#ffffff" oninput="updateTextColor()">
+                    </div>
+                </div>
+                
+                <div class="control-row">
+                    <div class="control-group">
+                        <label>Stroke Color</label>
+                        <input type="color" id="strokeColor" value="#000000" oninput="updateStrokeColor()">
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Stroke Width</label>
+                        <input type="range" id="strokeWidth" min="0" max="10" value="2" oninput="updateStrokeWidth()">
+                    </div>
+                </div>
+                
+                <div class="control-row">
+                    <div class="control-group">
+                        <label>Font Family</label>
+                        <select id="fontFamily" onchange="updateFontFamily()">
+                            <option value="Impact">Impact</option>
+                            <option value="Arial">Arial</option>
+                            <option value="Comic Sans MS">Comic Sans</option>
+                            <option value="Poppins">Poppins</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label>Text Style</label>
+                        <div class="style-buttons">
+                            <button class="style-btn" onclick="toggleBold()"><i class="fas fa-bold"></i></button>
+                            <button class="style-btn" onclick="toggleItalic()"><i class="fas fa-italic"></i></button>
+                            <button class="style-btn" onclick="toggleUnderline()"><i class="fas fa-underline"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="btn-secondary" onclick="resetEditor()">
+                    <i class="fas fa-undo"></i> Reset
+                </button>
+                <button class="btn-primary" onclick="previewMeme()">
+                    <i class="fas fa-eye"></i> Preview
+                </button>
+                <button class="btn-primary" onclick="downloadMeme()">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button class="btn-primary" onclick="publishMeme()">
+                    <i class="fas fa-rocket"></i> Publish to Battle
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Preview Modal -->
+<div class="modal" id="previewModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Meme Preview</h3>
+            <button class="close-btn" onclick="closePreview()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <img id="previewImage" src="" alt="Meme Preview">
+        </div>
+        <div class="modal-footer">
+            <button class="btn-secondary" onclick="closePreview()">Edit</button>
+            <button class="btn-primary" onclick="downloadMeme()">Download</button>
+            <button class="btn-primary" onclick="publishMeme()">Publish</button>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (!auth.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    loadUserData();
+    selectTemplate(1); // Select first template by default
+});
+
+let currentTemplate = 1;
+let currentFontWeight = 'normal';
+let currentFontStyle = 'normal';
+let currentTextDecoration = 'none';
+
+function loadUserData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+    }
+}
+
+function selectTemplate(templateId) {
+    currentTemplate = templateId;
+    
+    // Update UI
+    document.querySelectorAll('.template-item').forEach(item => {
+        item.classList.remove('selected');
+    });
+    event.currentTarget.classList.add('selected');
+    
+    // Update preview image
+    const img = document.getElementById('memePreview');
+    img.src = `assets/images/templates/template${templateId}.jpg`;
+    img.onerror = () => {
+        img.src = 'https://placehold.co/500x400/764ba2/white?text=Template+' + templateId;
+    };
+}
+
+function filterTemplates(category) {
+    // Update active category
+    document.querySelectorAll('.category-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    showNotification(`Showing ${category} templates`, 'info');
+}
+
+function uploadCustomImage() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    
+    input.onchange = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('memePreview').src = e.target.result;
+                showNotification('Image uploaded!', 'success');
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+    
+    input.click();
+}
+
+function syncTextInput(position) {
+    const input = document.getElementById(position + 'TextInput');
+    const overlay = document.getElementById(position + 'Text');
+    overlay.textContent = input.value || (position === 'top' ? 'TOP TEXT' : 'BOTTOM TEXT');
+}
+
+function updateText(position) {
+    const overlay = document.getElementById(position + 'Text');
+    const input = document.getElementById(position + 'TextInput');
+    input.value = overlay.textContent;
+}
+
+function updateFontSize() {
+    const size = document.getElementById('fontSize').value;
+    document.getElementById('topText').style.fontSize = size + 'px';
+    document.getElementById('bottomText').style.fontSize = size + 'px';
+}
+
+function updateTextColor() {
+    const color = document.getElementById('textColor').value;
+    document.getElementById('topText').style.color = color;
+    document.getElementById('bottomText').style.color = color;
+}
+
+function updateStrokeColor() {
+    const color = document.getElementById('strokeColor').value;
+    const width = document.getElementById('strokeWidth').value;
+    const shadow = `${color} ${width}px ${width}px 0, ${color} -${width}px -${width}px 0, ${color} ${width}px -${width}px 0, ${color} -${width}px ${width}px 0`;
+    document.getElementById('topText').style.textShadow = shadow;
+    document.getElementById('bottomText').style.textShadow = shadow;
+}
+
+function updateStrokeWidth() {
+    updateStrokeColor();
+}
+
+function updateFontFamily() {
+    const font = document.getElementById('fontFamily').value;
+    document.getElementById('topText').style.fontFamily = font;
+    document.getElementById('bottomText').style.fontFamily = font;
+}
+
+function toggleBold() {
+    const topText = document.getElementById('topText');
+    const bottomText = document.getElementById('bottomText');
+    const btn = event.currentTarget;
+    
+    if (currentFontWeight === 'normal') {
+        topText.style.fontWeight = 'bold';
+        bottomText.style.fontWeight = 'bold';
+        currentFontWeight = 'bold';
+        btn.classList.add('active');
+    } else {
+        topText.style.fontWeight = 'normal';
+        bottomText.style.fontWeight = 'normal';
+        currentFontWeight = 'normal';
+        btn.classList.remove('active');
+    }
+}
+
+function toggleItalic() {
+    const topText = document.getElementById('topText');
+    const bottomText = document.getElementById('bottomText');
+    const btn = event.currentTarget;
+    
+    if (currentFontStyle === 'normal') {
+        topText.style.fontStyle = 'italic';
+        bottomText.style.fontStyle = 'italic';
+        currentFontStyle = 'italic';
+        btn.classList.add('active');
+    } else {
+        topText.style.fontStyle = 'normal';
+        bottomText.style.fontStyle = 'normal';
+        currentFontStyle = 'normal';
+        btn.classList.remove('active');
+    }
+}
+
+function toggleUnderline() {
+    const topText = document.getElementById('topText');
+    const bottomText = document.getElementById('bottomText');
+    const btn = event.currentTarget;
+    
+    if (currentTextDecoration === 'none') {
+        topText.style.textDecoration = 'underline';
+        bottomText.style.textDecoration = 'underline';
+        currentTextDecoration = 'underline';
+        btn.classList.add('active');
+    } else {
+        topText.style.textDecoration = 'none';
+        bottomText.style.textDecoration = 'none';
+        currentTextDecoration = 'none';
+        btn.classList.remove('active');
+    }
+}
+
+function resetEditor() {
+    document.getElementById('topTextInput').value = 'TOP TEXT';
+    document.getElementById('bottomTextInput').value = 'BOTTOM TEXT';
+    document.getElementById('topText').textContent = 'TOP TEXT';
+    document.getElementById('bottomText').textContent = 'BOTTOM TEXT';
+    document.getElementById('fontSize').value = 40;
+    document.getElementById('textColor').value = '#ffffff';
+    document.getElementById('strokeColor').value = '#000000';
+    document.getElementById('strokeWidth').value = 2;
+    
+    updateFontSize();
+    updateTextColor();
+    updateStrokeColor();
+    
+    selectTemplate(1);
+}
+
+function previewMeme() {
+    const canvas = document.getElementById('memeCanvas');
+    html2canvas(canvas).then(canvas => {
+        const previewImg = document.getElementById('previewImage');
+        previewImg.src = canvas.toDataURL();
+        document.getElementById('previewModal').style.display = 'flex';
+    });
+}
+
+function closePreview() {
+    document.getElementById('previewModal').style.display = 'none';
+}
+
+function downloadMeme() {
+    const canvas = document.getElementById('memeCanvas');
+    html2canvas(canvas).then(canvas => {
+        const link = document.createElement('a');
+        link.download = 'meme.png';
+        link.href = canvas.toDataURL();
+        link.click();
+        showNotification('Meme downloaded!', 'success');
+    });
+}
+
+function publishMeme() {
+    showNotification('Publishing meme to battle...', 'info');
+    
+    setTimeout(() => {
+        showNotification('Meme published successfully!', 'success');
+        setTimeout(() => {
+            window.location.href = 'battle-page.html';
+        }, 1500);
+    }, 2000);
+}
+
+function logout() {
+    auth.logout();
+}
+
+// Load html2canvas library
+const script = document.createElement('script');
+script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+document.head.appendChild(script);
+</script>
+
+</body>
+</html>

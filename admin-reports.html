@@ -1,0 +1,245 @@
+<!-- admin-reports.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Manage Reports</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="admin.html">Admin</a>
+            <a href="admin-reports.html" class="active">Reports</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@admin</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- 🚨 MANAGE REPORTS SECTION -->
+<section class="admin-page">
+    <div class="admin-header">
+        <h1 class="gradient-text">🚨 Manage Reports</h1>
+        <p>Review and handle user reports</p>
+    </div>
+    
+    <!-- Summary Cards -->
+    <div class="reports-summary">
+        <div class="summary-card">
+            <span class="summary-number">12</span>
+            <span class="summary-label">Pending</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-number">8</span>
+            <span class="summary-label">In Review</span>
+        </div>
+        <div class="summary-card">
+            <span class="summary-number">45</span>
+            <span class="summary-label">Resolved</span>
+        </div>
+    </div>
+    
+    <!-- Filters -->
+    <div class="admin-filters">
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterReports('all')">All</button>
+            <button class="filter-btn" onclick="filterReports('pending')">Pending</button>
+            <button class="filter-btn" onclick="filterReports('review')">In Review</button>
+            <button class="filter-btn" onclick="filterReports('resolved')">Resolved</button>
+        </div>
+    </div>
+    
+    <!-- Reports List -->
+    <div class="reports-list">
+        <!-- Report 1 -->
+        <div class="report-card pending">
+            <div class="report-header">
+                <div class="report-priority high">
+                    <i class="fas fa-exclamation-circle"></i> High Priority
+                </div>
+                <span class="report-time">10 min ago</span>
+            </div>
+            <div class="report-content">
+                <div class="reporter-info">
+                    <strong>Reported by @user123</strong>
+                    <small>against @offensiveUser</small>
+                </div>
+                <div class="report-reason">
+                    <strong>Reason:</strong> Hate Speech / Harassment
+                </div>
+                <div class="report-description">
+                    "User posted offensive content targeting community"
+                </div>
+            </div>
+            <div class="report-actions">
+                <button class="action-btn approve" onclick="approveReport(1)">
+                    <i class="fas fa-check"></i> Approve
+                </button>
+                <button class="action-btn reject" onclick="rejectReport(1)">
+                    <i class="fas fa-times"></i> Reject
+                </button>
+                <button class="action-btn view" onclick="viewReport(1)">
+                    <i class="fas fa-eye"></i> View
+                </button>
+            </div>
+        </div>
+        
+        <!-- Report 2 -->
+        <div class="report-card pending">
+            <div class="report-header">
+                <div class="report-priority medium">
+                    <i class="fas fa-exclamation-triangle"></i> Medium Priority
+                </div>
+                <span class="report-time">25 min ago</span>
+            </div>
+            <div class="report-content">
+                <div class="reporter-info">
+                    <strong>Reported by @user456</strong>
+                    <small>against @spammer</small>
+                </div>
+                <div class="report-reason">
+                    <strong>Reason:</strong> Spam / Advertising
+                </div>
+                <div class="report-description">
+                    "User posting spam links repeatedly"
+                </div>
+            </div>
+            <div class="report-actions">
+                <button class="action-btn approve" onclick="approveReport(2)">
+                    <i class="fas fa-check"></i> Approve
+                </button>
+                <button class="action-btn reject" onclick="rejectReport(2)">
+                    <i class="fas fa-times"></i> Reject
+                </button>
+                <button class="action-btn view" onclick="viewReport(2)">
+                    <i class="fas fa-eye"></i> View
+                </button>
+            </div>
+        </div>
+        
+        <!-- Report 3 -->
+        <div class="report-card in-review">
+            <div class="report-header">
+                <div class="report-priority low">
+                    <i class="fas fa-info-circle"></i> Low Priority
+                </div>
+                <span class="report-time">1 hour ago</span>
+            </div>
+            <div class="report-content">
+                <div class="reporter-info">
+                    <strong>Reported by @user789</strong>
+                    <small>against @copier</small>
+                </div>
+                <div class="report-reason">
+                    <strong>Reason:</strong> Copyright Infringement
+                </div>
+                <div class="report-description">
+                    "User copied my meme without credit"
+                </div>
+            </div>
+            <div class="report-actions">
+                <span class="review-badge">Under Review</span>
+                <button class="action-btn view" onclick="viewReport(3)">
+                    <i class="fas fa-eye"></i> View
+                </button>
+            </div>
+        </div>
+        
+        <!-- Report 4 -->
+        <div class="report-card resolved">
+            <div class="report-header">
+                <div class="report-priority low">
+                    <i class="fas fa-check-circle"></i> Resolved
+                </div>
+                <span class="report-time">2 hours ago</span>
+            </div>
+            <div class="report-content">
+                <div class="reporter-info">
+                    <strong>Reported by @user321</strong>
+                    <small>against @troll</small>
+                </div>
+                <div class="report-reason">
+                    <strong>Reason:</strong> Inappropriate Content
+                </div>
+                <div class="report-description">
+                    "User posted inappropriate meme"
+                </div>
+            </div>
+            <div class="report-actions">
+                <span class="resolved-badge">✓ Resolved</span>
+                <button class="action-btn view" onclick="viewReport(4)">
+                    <i class="fas fa-eye"></i> View
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+</section>
+
+<script>
+function filterReports(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    console.log('Filtering reports:', filter);
+}
+
+function approveReport(id) {
+    if (confirm('Approve this report and take action?')) {
+        alert(`Report #${id} approved - User warned`);
+        event.target.closest('.report-card').classList.remove('pending');
+        event.target.closest('.report-card').classList.add('resolved');
+        event.target.closest('.report-card').querySelector('.report-header .report-priority').innerHTML = '<i class="fas fa-check-circle"></i> Resolved';
+    }
+}
+
+function rejectReport(id) {
+    if (confirm('Reject this report?')) {
+        alert(`Report #${id} rejected`);
+        event.target.closest('.report-card').remove();
+    }
+}
+
+function viewReport(id) {
+    alert(`Viewing report #${id} details`);
+}
+
+function logout() {
+    window.location.href = 'login.html';
+}
+</script>
+
+</body>
+</html>

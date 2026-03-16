@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Leaderboard</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/leaderboard.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html" class="active">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 🏆 LEADERBOARD SECTION -->
+<section class="leaderboard">
+    <!-- Header -->
+    <div class="leaderboard-header">
+        <h1 class="gradient-text">🏆 Leaderboard</h1>
+        <p>Top memers of MemeWars</p>
+    </div>
+    
+    <!-- Time Filters -->
+    <div class="time-filters">
+        <button class="filter-btn active" onclick="filterLeaderboard('all')">All Time</button>
+        <button class="filter-btn" onclick="filterLeaderboard('month')">This Month</button>
+        <button class="filter-btn" onclick="filterLeaderboard('week')">This Week</button>
+        <button class="filter-btn" onclick="filterLeaderboard('today')">Today</button>
+    </div>
+    
+    <!-- Top 3 Podium -->
+    <div class="podium">
+        <!-- 2nd Place -->
+        <div class="podium-card second">
+            <div class="podium-rank">2</div>
+            <div class="podium-avatar">
+                <div class="avatar-placeholder">👸</div>
+                <div class="medal silver">🥈</div>
+            </div>
+            <div class="podium-info">
+                <h3>@roastQueen</h3>
+                <div class="podium-stats">
+                    <span><i class="fas fa-trophy"></i> 45.1K</span>
+                    <span><i class="fas fa-fire"></i> 980K</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 1st Place -->
+        <div class="podium-card first">
+            <div class="podium-rank">1</div>
+            <div class="crown">👑</div>
+            <div class="podium-avatar">
+                <div class="avatar-placeholder">👑</div>
+                <div class="medal gold">🥇</div>
+            </div>
+            <div class="podium-info">
+                <h3>@memeKing</h3>
+                <div class="podium-stats">
+                    <span><i class="fas fa-trophy"></i> 50.2K</span>
+                    <span><i class="fas fa-fire"></i> 1.2M</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3rd Place -->
+        <div class="podium-card third">
+            <div class="podium-rank">3</div>
+            <div class="podium-avatar">
+                <div class="avatar-placeholder">🧔</div>
+                <div class="medal bronze">🥉</div>
+            </div>
+            <div class="podium-info">
+                <h3>@comicBaba</h3>
+                <div class="podium-stats">
+                    <span><i class="fas fa-trophy"></i> 40.3K</span>
+                    <span><i class="fas fa-fire"></i> 890K</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Leaderboard Table -->
+    <div class="leaderboard-table">
+        <!-- Table Header -->
+        <div class="table-header">
+            <div class="rank-col">Rank</div>
+            <div class="user-col">User</div>
+            <div class="stats-col">Stats</div>
+            <div class="points-col">Points</div>
+            <div class="action-col">Action</div>
+        </div>
+        
+        <!-- Rank 1 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-badge gold">1</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">👑</div>
+                <div class="user-info">
+                    <h4>@memeKing</h4>
+                    <span class="user-title">Legend</span>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>50.2K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>1.2K memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">1,250,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 2 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-badge silver">2</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">👸</div>
+                <div class="user-info">
+                    <h4>@roastQueen</h4>
+                    <span class="user-title">Rising Star</span>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>45.1K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>980 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">980,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 3 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-badge bronze">3</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">🧔</div>
+                <div class="user-info">
+                    <h4>@comicBaba</h4>
+                    <span class="user-title">Pro</span>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>40.3K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>890 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">890,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 4 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-number">4</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">😂</div>
+                <div class="user-info">
+                    <h4>@laughRiot</h4>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>35.6K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>780 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">750,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 5 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-number">5</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">👨‍⚕️</div>
+                <div class="user-info">
+                    <h4>@memeDoctor</h4>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>32.1K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>710 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">680,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 6 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-number">6</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">🔥</div>
+                <div class="user-info">
+                    <h4>@roastMaster</h4>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>29.8K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>650 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">540,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 7 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-number">7</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">🦴</div>
+                <div class="user-info">
+                    <h4>@funnyBone</h4>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>26.5K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>590 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">430,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 8 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-number">8</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">🏭</div>
+                <div class="user-info">
+                    <h4>@laughFactory</h4>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>23.4K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>520 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">320,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 9 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-number">9</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">✍️</div>
+                <div class="user-info">
+                    <h4>@comicSans</h4>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>20.1K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>450 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">210,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+        
+        <!-- Rank 10 -->
+        <div class="table-row">
+            <div class="rank-col">
+                <span class="rank-number">10</span>
+            </div>
+            <div class="user-col">
+                <div class="user-avatar">👑</div>
+                <div class="user-info">
+                    <h4>@memeQueen</h4>
+                </div>
+            </div>
+            <div class="stats-col">
+                <div class="stat-item">
+                    <i class="fas fa-trophy"></i>
+                    <span>18.5K wins</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-image"></i>
+                    <span>380 memes</span>
+                </div>
+            </div>
+            <div class="points-col">
+                <span class="points">100,000</span>
+            </div>
+            <div class="action-col">
+                <button class="btn-follow">Follow</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+function filterLeaderboard(timeframe) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    alert(`Showing ${timeframe} leaderboard`);
+}
+
+function logout() {
+    if (typeof auth !== 'undefined' && auth.logout) {
+        auth.logout();
+    } else {
+        window.location.href = 'login.html';
+    }
+}
+
+// Follow button functionality
+document.querySelectorAll('.btn-follow').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (this.textContent === 'Follow') {
+            this.textContent = 'Following';
+            this.style.background = '#10b981';
+        } else {
+            this.textContent = 'Follow';
+            this.style.background = '';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

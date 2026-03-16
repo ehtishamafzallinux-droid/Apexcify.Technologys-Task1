@@ -1,0 +1,103 @@
+<!-- verify-email.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Verify Email</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-body">
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+    </div>
+</nav>
+
+<section class="auth-section">
+    <div class="auth-container" style="max-width: 450px; text-align: center;">
+        <!-- Success State (default) -->
+        <div class="auth-form active" id="successState">
+            <div style="font-size: 5rem; margin-bottom: 1rem;">✅</div>
+            <h2 class="gradient-text">Email Verified!</h2>
+            <p>Your email has been successfully verified.</p>
+            <p style="margin: 1rem 0; color: rgba(255,255,255,0.8);">You can now login and start battling!</p>
+            
+            <button class="btn-primary btn-full" onclick="window.location.href='login.html'" style="margin-top: 1rem;">
+                <i class="fas fa-sign-in-alt"></i>
+                Go to Login
+            </button>
+        </div>
+        
+        <!-- Error State (hidden by default) -->
+        <div class="auth-form" id="errorState">
+            <div style="font-size: 5rem; margin-bottom: 1rem;">❌</div>
+            <h2 class="gradient-text">Verification Failed</h2>
+            <p>The verification link is invalid or expired.</p>
+            
+            <button class="btn-primary btn-full" onclick="window.location.href='login.html'" style="margin-top: 1rem;">
+                <i class="fas fa-redo"></i>
+                Back to Login
+            </button>
+        </div>
+        
+        <!-- Loading State -->
+        <div class="auth-form" id="loadingState">
+            <div style="font-size: 5rem; margin-bottom: 1rem;">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+            <h2 class="gradient-text">Verifying...</h2>
+            <p>Please wait while we verify your email.</p>
+        </div>
+    </div>
+</section>
+
+<script src="js/api.js"></script>
+<script>
+// Get token from URL
+const urlParams = new URLSearchParams(window.location.search);
+const token = urlParams.get('token');
+
+// Show loading state
+document.getElementById('loadingState').classList.add('active');
+document.getElementById('successState').classList.remove('active');
+document.getElementById('errorState').classList.remove('active');
+
+// Verify email
+async function verifyEmail() {
+    if (!token) {
+        // No token - show error
+        document.getElementById('loadingState').classList.remove('active');
+        document.getElementById('errorState').classList.add('active');
+        return;
+    }
+    
+    // API call
+    const response = await API.verifyEmail(token);
+    
+    if (response.success) {
+        // Show success
+        document.getElementById('loadingState').classList.remove('active');
+        document.getElementById('successState').classList.add('active');
+        
+        // Auto redirect after 3 seconds
+        setTimeout(() => {
+            window.location.href = 'login.html';
+        }, 3000);
+    } else {
+        // Show error
+        document.getElementById('loadingState').classList.remove('active');
+        document.getElementById('errorState').classList.add('active');
+    }
+}
+
+// Start verification
+verifyEmail();
+</script>
+
+</body>
+</html>

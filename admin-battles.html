@@ -1,0 +1,256 @@
+<!-- admin-battles.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Manage Battles</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="admin.html">Admin</a>
+            <a href="admin-battles.html" class="active">Battles</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@admin</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<!-- ⚔️ MANAGE BATTLES SECTION -->
+<section class="admin-page">
+    <div class="admin-header">
+        <h1 class="gradient-text">⚔️ Manage Battles</h1>
+        <p>Monitor and manage all battles</p>
+    </div>
+    
+    <!-- Create Battle Button -->
+    <div class="action-bar">
+        <button class="btn-primary" onclick="createBattle()">
+            <i class="fas fa-plus"></i> Create New Battle
+        </button>
+    </div>
+    
+    <!-- Filters -->
+    <div class="admin-filters">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search battles..." onkeyup="searchBattles()">
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterBattles('all')">All</button>
+            <button class="filter-btn" onclick="filterBattles('live')">Live</button>
+            <button class="filter-btn" onclick="filterBattles('upcoming')">Upcoming</button>
+            <button class="filter-btn" onclick="filterBattles('ended')">Ended</button>
+        </div>
+    </div>
+    
+    <!-- Battles Table -->
+    <div class="admin-table-container">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Battle</th>
+                    <th>Topic</th>
+                    <th>Participants</th>
+                    <th>Status</th>
+                    <th>Votes</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="battlesTableBody">
+                <tr>
+                    <td>#BTL-789</td>
+                    <td>Monday Meltdown</td>
+                    <td>64</td>
+                    <td><span class="status-badge live">🔴 LIVE</span></td>
+                    <td>1,234</td>
+                    <td>
+                        <button class="action-btn" onclick="viewBattle(1)"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="endBattle(1)"><i class="fas fa-stop"></i></button>
+                        <button class="action-btn" onclick="deleteBattle(1)"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#BTL-790</td>
+                    <td>Relationship Goals</td>
+                    <td>128</td>
+                    <td><span class="status-badge live">🔴 LIVE</span></td>
+                    <td>2,567</td>
+                    <td>
+                        <button class="action-btn" onclick="viewBattle(2)"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="endBattle(2)"><i class="fas fa-stop"></i></button>
+                        <button class="action-btn" onclick="deleteBattle(2)"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#BTL-791</td>
+                    <td>Work From Home</td>
+                    <td>32</td>
+                    <td><span class="status-badge upcoming">⏳ UPCOMING</span></td>
+                    <td>0</td>
+                    <td>
+                        <button class="action-btn" onclick="viewBattle(3)"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="startBattle(3)"><i class="fas fa-play"></i></button>
+                        <button class="action-btn" onclick="deleteBattle(3)"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>#BTL-792</td>
+                    <td>Exams Vs Life</td>
+                    <td>256</td>
+                    <td><span class="status-badge ended">✅ ENDED</span></td>
+                    <td>3,789</td>
+                    <td>
+                        <button class="action-btn" onclick="viewBattle(4)"><i class="fas fa-eye"></i></button>
+                        <button class="action-btn" onclick="deleteBattle(4)"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <!-- Pagination -->
+    <div class="pagination">
+        <button class="page-btn"><i class="fas fa-chevron-left"></i></button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+</section>
+
+<!-- Create Battle Modal -->
+<div class="modal" id="createBattleModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Create New Battle</h2>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="createBattleForm" onsubmit="submitBattle(event)">
+                <div class="form-group">
+                    <label>Topic</label>
+                    <input type="text" placeholder="e.g., Monday Meltdown" required>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea rows="3" placeholder="Battle description..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Start Time</label>
+                        <input type="time" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Duration (minutes)</label>
+                        <input type="number" value="30" min="5" max="120">
+                    </div>
+                    <div class="form-group">
+                        <label>Max Participants</label>
+                        <select>
+                            <option>16</option>
+                            <option>32</option>
+                            <option>64</option>
+                            <option>128</option>
+                            <option>256</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Prize Pool (coins)</label>
+                    <input type="number" value="500" min="0">
+                </div>
+                <button type="submit" class="btn-primary btn-full">Create Battle</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function searchBattles() {
+    const search = document.getElementById('searchInput').value;
+    console.log('Searching battles:', search);
+}
+
+function filterBattles(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    console.log('Filtering battles:', filter);
+}
+
+function createBattle() {
+    document.getElementById('createBattleModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('createBattleModal').style.display = 'none';
+}
+
+function submitBattle(event) {
+    event.preventDefault();
+    alert('Battle created successfully!');
+    closeModal();
+}
+
+function viewBattle(id) {
+    window.location.href = `battle-page.html?id=${id}`;
+}
+
+function endBattle(id) {
+    if (confirm(`End battle #${id}?`)) {
+        alert(`Battle #${id} ended`);
+    }
+}
+
+function startBattle(id) {
+    if (confirm(`Start battle #${id} now?`)) {
+        alert(`Battle #${id} started`);
+    }
+}
+
+function deleteBattle(id) {
+    if (confirm(`Are you sure you want to delete battle #${id}?`)) {
+        alert(`Battle #${id} deleted`);
+        event.target.closest('tr').remove();
+    }
+}
+
+function logout() {
+    window.location.href = 'login.html';
+}
+</script>
+
+</body>
+</html>

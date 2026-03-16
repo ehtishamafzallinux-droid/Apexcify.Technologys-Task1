@@ -1,0 +1,361 @@
+<!-- messages.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Messages</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/messages.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 💬 MESSAGES SECTION -->
+<section class="messages-page">
+    <div class="messages-header">
+        <h1 class="gradient-text">💬 Messages</h1>
+        <p>Chat with other memers</p>
+    </div>
+    
+    <div class="messages-container">
+        <!-- Chat List Sidebar -->
+        <div class="chat-list">
+            <div class="chat-search">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="Search conversations...">
+            </div>
+            
+            <div class="chats">
+                <!-- Chat 1 - Active -->
+                <div class="chat-item active" onclick="openChat(1)">
+                    <div class="chat-avatar">
+                        <div class="avatar-placeholder">👑</div>
+                        <span class="online-status online"></span>
+                    </div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <h4>@memeKing</h4>
+                            <span class="chat-time">5 min ago</span>
+                        </div>
+                        <p class="last-message">That meme was hilarious! 😂</p>
+                    </div>
+                    <span class="unread-badge">3</span>
+                </div>
+                
+                <!-- Chat 2 -->
+                <div class="chat-item" onclick="openChat(2)">
+                    <div class="chat-avatar">
+                        <div class="avatar-placeholder">👸</div>
+                        <span class="online-status online"></span>
+                    </div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <h4>@roastQueen</h4>
+                            <span class="chat-time">1 hour ago</span>
+                        </div>
+                        <p class="last-message">Ready for the next battle?</p>
+                    </div>
+                </div>
+                
+                <!-- Chat 3 -->
+                <div class="chat-item" onclick="openChat(3)">
+                    <div class="chat-avatar">
+                        <div class="avatar-placeholder">🧔</div>
+                        <span class="online-status offline"></span>
+                    </div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <h4>@comicBaba</h4>
+                            <span class="chat-time">Yesterday</span>
+                        </div>
+                        <p class="last-message">Check out my new meme!</p>
+                    </div>
+                </div>
+                
+                <!-- Chat 4 -->
+                <div class="chat-item" onclick="openChat(4)">
+                    <div class="chat-avatar">
+                        <div class="avatar-placeholder">😂</div>
+                        <span class="online-status offline"></span>
+                    </div>
+                    <div class="chat-info">
+                        <div class="chat-header">
+                            <h4>@laughRiot</h4>
+                            <span class="chat-time">2 days ago</span>
+                        </div>
+                        <p class="last-message">Thanks for the follow!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chat Area -->
+        <div class="chat-area" id="chatArea">
+            <!-- Chat Header -->
+            <div class="chat-header-area">
+                <div class="chat-user-info">
+                    <div class="chat-avatar large">
+                        <div class="avatar-placeholder">👑</div>
+                        <span class="online-status online large"></span>
+                    </div>
+                    <div>
+                        <h3>@memeKing</h3>
+                        <p class="user-status">Online</p>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="btn-icon" onclick="showUserProfile()">
+                        <i class="fas fa-info-circle"></i>
+                    </button>
+                    <button class="btn-icon" onclick="deleteChat()">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Messages -->
+            <div class="messages-area" id="messagesArea">
+                <!-- Received Message -->
+                <div class="message received">
+                    <div class="message-avatar">
+                        <div class="avatar-placeholder small">👑</div>
+                    </div>
+                    <div class="message-content">
+                        <p>Hey! Loved your meme in the last battle! 🔥</p>
+                        <span class="message-time">10:30 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Sent Message -->
+                <div class="message sent">
+                    <div class="message-content">
+                        <p>Thanks man! Your meme was epic too! 😂</p>
+                        <span class="message-time">10:32 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Received Message -->
+                <div class="message received">
+                    <div class="message-avatar">
+                        <div class="avatar-placeholder small">👑</div>
+                    </div>
+                    <div class="message-content">
+                        <p>Want to collaborate on a meme?</p>
+                        <span class="message-time">10:33 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Sent Message -->
+                <div class="message sent">
+                    <div class="message-content">
+                        <p>Sure! What do you have in mind?</p>
+                        <span class="message-time">10:35 AM</span>
+                    </div>
+                </div>
+                
+                <!-- Received Message -->
+                <div class="message received">
+                    <div class="message-avatar">
+                        <div class="avatar-placeholder small">👑</div>
+                    </div>
+                    <div class="message-content">
+                        <p>That meme was hilarious! 😂</p>
+                        <span class="message-time">10:40 AM</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Message Input -->
+            <div class="message-input-area">
+                <button class="btn-icon" onclick="attachFile()">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <input type="text" id="messageInput" placeholder="Type a message..." onkeypress="handleMessageKey(event)">
+                <button class="btn-send" onclick="sendMessage()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+let currentChat = 1;
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (!auth.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    loadUserData();
+    
+    // Check URL for user parameter
+    const urlParams = new URLSearchParams(window.location.search);
+    const user = urlParams.get('user');
+    if (user) {
+        // Open chat with this user
+        console.log('Opening chat with:', user);
+    }
+});
+
+function loadUserData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+    }
+}
+
+function openChat(chatId) {
+    currentChat = chatId;
+    
+    // Update active state
+    document.querySelectorAll('.chat-item').forEach(item => {
+        item.classList.remove('active');
+    });
+    event.currentTarget.classList.add('active');
+    
+    // In real app, load chat messages
+    console.log('Opening chat:', chatId);
+    
+    // Scroll to bottom of messages
+    const messagesArea = document.getElementById('messagesArea');
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+}
+
+function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    
+    if (!message) return;
+    
+    const messagesArea = document.getElementById('messagesArea');
+    const now = new Date();
+    const timeString = now.getHours() + ':' + now.getMinutes().toString().padStart(2, '0');
+    
+    const messageElement = document.createElement('div');
+    messageElement.className = 'message sent';
+    messageElement.innerHTML = `
+        <div class="message-content">
+            <p>${message}</p>
+            <span class="message-time">${timeString}</span>
+        </div>
+    `;
+    
+    messagesArea.appendChild(messageElement);
+    input.value = '';
+    
+    // Scroll to bottom
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+    
+    // Simulate reply after 2 seconds
+    if (currentChat === 1) {
+        setTimeout(simulateReply, 2000);
+    }
+}
+
+function handleMessageKey(event) {
+    if (event.key === 'Enter') {
+        sendMessage();
+    }
+}
+
+function simulateReply() {
+    const messagesArea = document.getElementById('messagesArea');
+    const now = new Date();
+    const timeString = now.getHours() + ':' + now.getMinutes().toString().padStart(2, '0');
+    
+    const replies = [
+        "😂 That's gold!",
+        "🤣 ROFL!",
+        "😭 Can't stop laughing!",
+        "🔥 You're on fire!",
+        "👏 Perfect!"
+    ];
+    
+    const randomReply = replies[Math.floor(Math.random() * replies.length)];
+    
+    const messageElement = document.createElement('div');
+    messageElement.className = 'message received';
+    messageElement.innerHTML = `
+        <div class="message-avatar">
+            <div class="avatar-placeholder small">👑</div>
+        </div>
+        <div class="message-content">
+            <p>${randomReply}</p>
+            <span class="message-time">${timeString}</span>
+        </div>
+    `;
+    
+    messagesArea.appendChild(messageElement);
+    messagesArea.scrollTop = messagesArea.scrollHeight;
+}
+
+function attachFile() {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.onchange = () => {
+        alert('File upload feature coming soon!');
+    };
+    input.click();
+}
+
+function showUserProfile() {
+    window.location.href = 'profile.html?user=@memeKing';
+}
+
+function deleteChat() {
+    if (confirm('Delete this conversation?')) {
+        alert('Chat deleted!');
+    }
+}
+
+function logout() {
+    auth.logout();
+}
+</script>
+
+</body>
+</html>

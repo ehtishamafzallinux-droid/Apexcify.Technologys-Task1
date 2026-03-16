@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Notifications</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/notification.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="assets/images/logo.jpg" alt="MemeWars" style="height: 50px; cursor: pointer;" onclick="window.location.href='index.html'">
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="notifications.html" class="active">Notifications</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 🔔 NOTIFICATIONS SECTION -->
+<section class="notifications-page">
+    <div class="notifications-header">
+        <h1 class="gradient-text">🔔 Notifications</h1>
+        <p>Stay updated with your activity</p>
+    </div>
+    
+    <!-- Tabs -->
+    <div class="notifications-tabs">
+        <button class="tab-btn active" onclick="showTab('all')">
+            All <span class="count" id="allCount">12</span>
+        </button>
+        <button class="tab-btn" onclick="showTab('unread')">
+            Unread <span class="count" id="unreadCount">5</span>
+        </button>
+        <button class="tab-btn" onclick="showTab('mentions')">
+            Mentions <span class="count" id="mentionsCount">3</span>
+        </button>
+    </div>
+    
+    <!-- Mark All Read -->
+    <div class="notifications-actions">
+        <button class="btn-text" onclick="markAllRead()">
+            <i class="fas fa-check-double"></i> Mark all as read
+        </button>
+    </div>
+    
+    <!-- Notifications List -->
+    <div class="notifications-list" id="notificationsList">
+        <!-- Today's Date Separator -->
+        <div class="date-separator">
+            <span>Today</span>
+        </div>
+        
+        <!-- Like Notification -->
+        <div class="notification-item unread" onclick="markRead(this)">
+            <div class="notification-icon like">
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="notification-content">
+                <div class="notification-text">
+                    <strong>@memeKing</strong> liked your meme
+                </div>
+                <div class="notification-details">
+                    <span class="notification-time">5 minutes ago</span>
+                    <span class="notification-meme">"Monday Mood"</span>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <!-- 👁️ EYE ICON ADDED -->
+                <button class="btn-icon" onclick="viewMemeDetails(1, 'likes')">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Comment Notification -->
+        <div class="notification-item unread" onclick="markRead(this)">
+            <div class="notification-icon comment">
+                <i class="fas fa-comment"></i>
+            </div>
+            <div class="notification-content">
+                <div class="notification-text">
+                    <strong>@roastQueen</strong> commented on your meme
+                </div>
+                <div class="notification-details">
+                    <span class="notification-time">15 minutes ago</span>
+                    <span class="notification-comment">"This is hilarious! 😂"</span>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <!-- 👁️ EYE ICON ADDED -->
+                <button class="btn-icon" onclick="viewMemeDetails(1, 'comments')">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Follow Notification -->
+        <div class="notification-item unread" onclick="markRead(this)">
+            <div class="notification-icon follow">
+                <i class="fas fa-user-plus"></i>
+            </div>
+            <div class="notification-content">
+                <div class="notification-text">
+                    <strong>@comicBaba</strong> started following you
+                </div>
+                <div class="notification-details">
+                    <span class="notification-time">25 minutes ago</span>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="btn-small" onclick="followBack(event, '@comicBaba')">Follow Back</button>
+            </div>
+        </div>
+        
+        <!-- Battle Win Notification -->
+        <div class="notification-item" onclick="markRead(this)">
+            <div class="notification-icon win">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="notification-content">
+                <div class="notification-text">
+                    <strong>You won the battle!</strong> #MondayMeltdown
+                </div>
+                <div class="notification-details">
+                    <span class="notification-time">2 hours ago</span>
+                    <span class="notification-reward">+500 coins</span>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="btn-small" onclick="viewBattle(1)">View Results</button>
+            </div>
+        </div>
+        
+        <!-- Yesterday's Date Separator -->
+        <div class="date-separator">
+            <span>Yesterday</span>
+        </div>
+        
+        <!-- Mention Notification -->
+        <div class="notification-item" onclick="markRead(this)">
+            <div class="notification-icon mention">
+                <i class="fas fa-at"></i>
+            </div>
+            <div class="notification-content">
+                <div class="notification-text">
+                    <strong>@laughRiot</strong> mentioned you in a comment
+                </div>
+                <div class="notification-details">
+                    <span class="notification-time">Yesterday at 8:30 PM</span>
+                    <span class="notification-comment">"@username you're the best!"</span>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <!-- 👁️ EYE ICON ADDED -->
+                <button class="btn-icon" onclick="viewMemeDetails(5, 'comments')">
+                    <i class="fas fa-eye"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Battle Reminder -->
+        <div class="notification-item" onclick="markRead(this)">
+            <div class="notification-icon battle">
+                <i class="fas fa-sword"></i>
+            </div>
+            <div class="notification-content">
+                <div class="notification-text">
+                    <strong>Battle starting soon!</strong> #RelationshipGoals
+                </div>
+                <div class="notification-details">
+                    <span class="notification-time">Today at 10:00 PM</span>
+                    <span class="notification-reminder">in 30 minutes</span>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="btn-small" onclick="joinBattle(6)">Join Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load More -->
+    <div class="load-more">
+        <button class="btn-secondary" onclick="loadMoreNotifications()">
+            Load More Notifications
+        </button>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (!auth.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    loadUserData();
+    updateNotificationCounts();
+});
+
+function loadUserData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+    }
+}
+
+function showTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+}
+
+function markRead(notification) {
+    if (notification.classList.contains('unread')) {
+        notification.classList.remove('unread');
+        updateNotificationCounts();
+    }
+}
+
+function markAllRead() {
+    document.querySelectorAll('.notification-item.unread').forEach(item => {
+        item.classList.remove('unread');
+    });
+    updateNotificationCounts();
+    alert('All notifications marked as read');
+}
+
+function updateNotificationCounts() {
+    const unreadCount = document.querySelectorAll('.notification-item.unread').length;
+    document.getElementById('unreadCount').textContent = unreadCount;
+    document.getElementById('allCount').textContent = document.querySelectorAll('.notification-item').length;
+}
+
+function followBack(event, username) {
+    event.stopPropagation();
+    const btn = event.target;
+    btn.textContent = 'Following';
+    btn.style.background = '#10b981';
+    btn.disabled = true;
+}
+
+// 🔥 FUNCTION TO OPEN MEME DETAILS
+// 🔥 YEH FUNCTION USE KARO
+function viewMemeDetails(memeId, defaultTab) {
+    window.location.href = `/frontend/meme-details.html?id=${memeId}&tab=${defaultTab}`;
+}
+function viewBattle(battleId) {
+    window.location.href = `battle-result.html?id=${battleId}`;
+}
+
+function joinBattle(battleId) {
+    window.location.href = `battle-page.html?id=${battleId}`;
+}
+
+function loadMoreNotifications() {
+    alert('Loading more notifications...');
+}
+
+function logout() {
+    auth.logout();
+}
+</script>
+
+</body>
+</html>

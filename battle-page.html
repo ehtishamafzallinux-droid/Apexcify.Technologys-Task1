@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Live Battle</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/battle-page.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="assets/images/logo.jpg" alt="MemeWars" style="height: 50px; cursor: pointer;" onclick="window.location.href='index.html'">
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html" class="active">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- ⚔️ BATTLE ARENA -->
+<section class="battle-arena">
+    <!-- Battle Header -->
+    <div class="battle-header">
+        <div class="battle-info">
+            <span class="live-badge pulse">🔴 LIVE</span>
+            <h1 id="battleTopic">Monday Meltdown</h1>
+            <div class="battle-meta">
+                <span><i class="fas fa-users"></i> <span id="voterCount">1,234</span> voting</span>
+                <span><i class="fas fa-coins"></i> Prize: <span id="prizeAmount">500</span> LOL Coins</span>
+            </div>
+        </div>
+        <div class="battle-timer">
+            <div class="timer-circle">
+                <div class="timer-text" id="timer">05:00</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Battle Arena -->
+    <div class="arena">
+        <!-- Meme 1 -->
+        <div class="meme-card" id="meme1">
+            <div class="meme-creator">
+                <img src="assets/images/avatars/creator1.jpg" alt="Creator" onerror="this.src='https://via.placeholder.com/50?text=👤'">
+                <div>
+                    <strong>@memeKing</strong>
+                    <span class="creator-stats">🔥 50K wins</span>
+                </div>
+            </div>
+            <div class="meme-display">
+                <img src="assets/images/avatars/avatar1.jpg" alt="Meme 1" onerror="this.src='https://via.placeholder.com/400?text=😂+Meme+1'">
+                <div class="meme-overlay">
+                    <div class="meme-reactions">
+                        <span>😂 234</span>
+                        <span>🤣 156</span>
+                        <span>😭 89</span>
+                    </div>
+                </div>
+            </div>
+            <div class="meme-stats">
+                <div class="vote-progress">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress1" style="width: 65%"></div>
+                    </div>
+                    <span class="vote-count" id="votes1">1,234 votes</span>
+                </div>
+                <button class="vote-btn" onclick="vote(1)" id="voteBtn1">
+                    <i class="fas fa-vote-yea"></i> Vote Meme 1
+                </button>
+            </div>
+        </div>
+        
+        <!-- VS Badge -->
+        <div class="vs-badge-large">
+            <span>VS</span>
+        </div>
+        
+        <!-- Meme 2 -->
+        <div class="meme-card" id="meme2">
+            <div class="meme-creator">
+                <img src="assets/images/avatars/creator2.jpg" alt="Creator" onerror="this.src='https://via.placeholder.com/50?text=👤'">
+                <div>
+                    <strong>@roastQueen</strong>
+                    <span class="creator-stats">🔥 45K wins</span>
+                </div>
+            </div>
+            <div class="meme-display">
+                <img src="assets/images/avatars/avatar2.jpg" alt="Meme 2" onerror="this.src='https://via.placeholder.com/400?text=🤣+Meme+2'">
+                <div class="meme-overlay">
+                    <div class="meme-reactions">
+                        <span>😂 567</span>
+                        <span>🤣 432</span>
+                        <span>😭 123</span>
+                    </div>
+                </div>
+            </div>
+            <div class="meme-stats">
+                <div class="vote-progress">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress2" style="width: 35%"></div>
+                    </div>
+                    <span class="vote-count" id="votes2">876 votes</span>
+                </div>
+                <button class="vote-btn" onclick="vote(2)" id="voteBtn2">
+                    <i class="fas fa-vote-yea"></i> Vote Meme 2
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Battle Tabs -->
+    <div class="battle-tabs">
+        <button class="tab-btn active" onclick="showBattleTab('comments')">
+            <i class="fas fa-comments"></i> Live Comments
+        </button>
+        <button class="tab-btn" onclick="showBattleTab('predictions')">
+            <i class="fas fa-chart-line"></i> Predictions
+        </button>
+        <button class="tab-btn" onclick="showBattleTab('stats')">
+            <i class="fas fa-chart-bar"></i> Battle Stats
+        </button>
+    </div>
+    
+    <!-- Comments Section -->
+    <div class="battle-tab-content active" id="commentsTab">
+        <div class="comments-section">
+            <div class="comments-header">
+                <h3><i class="fas fa-comments"></i> Live Comments</h3>
+                <span class="comment-count" id="commentCount">247</span>
+            </div>
+            
+            <div class="comments-list" id="commentsList">
+                <div class="comment-item">
+                    <img src="assets/images/avatars/avatar3.jpg" alt="User" onerror="this.src='https://via.placeholder.com/40?text=👤'">
+                    <div class="comment-content">
+                        <strong>@memeLover</strong>
+                        <p>Meme 1 is killing it! 😂</p>
+                        <span class="comment-time">just now</span>
+                    </div>
+                </div>
+                
+                <div class="comment-item">
+                    <img src="assets/images/avatars/avatar4.jpg" alt="User" onerror="this.src='https://via.placeholder.com/40?text=👤'">
+                    <div class="comment-content">
+                        <strong>@roastMaster</strong>
+                        <p>Meme 2 is underrated 🔥</p>
+                        <span class="comment-time">1 min ago</span>
+                    </div>
+                </div>
+                
+                <div class="comment-item">
+                    <img src="assets/images/avatars/avatar5.jpg" alt="User" onerror="this.src='https://via.placeholder.com/40?text=👤'">
+                    <div class="comment-content">
+                        <strong>@funnyBone</strong>
+                        <p>This battle is epic!</p>
+                        <span class="comment-time">2 min ago</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="add-comment">
+                <input type="text" id="commentInput" placeholder="Add a comment...">
+                <button onclick="addComment()">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Predictions Tab -->
+    <div class="battle-tab-content" id="predictionsTab">
+        <div class="predictions-section">
+            <h3>Who will win?</h3>
+            <div class="prediction-cards">
+                <div class="prediction-card" onclick="placePrediction(1)">
+                    <div class="prediction-odds">
+                        <span class="odds-value">65%</span>
+                        <span class="odds-label">win rate</span>
+                    </div>
+                    <div class="prediction-creator">@memeKing</div>
+                    <button class="btn-small">Predict</button>
+                </div>
+                
+                <div class="prediction-card" onclick="placePrediction(2)">
+                    <div class="prediction-odds">
+                        <span class="odds-value">35%</span>
+                        <span class="odds-label">win rate</span>
+                    </div>
+                    <div class="prediction-creator">@roastQueen</div>
+                    <button class="btn-small">Predict</button>
+                </div>
+            </div>
+            
+            <div class="prediction-stats">
+                <div class="prediction-stat">
+                    <span class="stat-label">Total Predictions</span>
+                    <span class="stat-value">1,567</span>
+                </div>
+                <div class="prediction-stat">
+                    <span class="stat-label">Prediction Pool</span>
+                    <span class="stat-value">7,835 coins</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stats Tab -->
+    <div class="battle-tab-content" id="statsTab">
+        <div class="stats-section">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-icon">👥</span>
+                    <span class="stat-value">1,234</span>
+                    <span class="stat-label">Total Voters</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">⚡</span>
+                    <span class="stat-value">45</span>
+                    <span class="stat-label">Votes/Min</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">💬</span>
+                    <span class="stat-value">247</span>
+                    <span class="stat-label">Comments</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-icon">👀</span>
+                    <span class="stat-value">3.4k</span>
+                    <span class="stat-label">Viewers</span>
+                </div>
+            </div>
+            
+            <div class="vote-timeline">
+                <h4>Vote Timeline</h4>
+                <div class="timeline-chart">
+                    <div class="timeline-bar">
+                        <div class="bar-label">0 min</div>
+                        <div class="bar-container">
+                            <div class="bar meme1-bar" style="height: 40px">40%</div>
+                            <div class="bar meme2-bar" style="height: 60px">60%</div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <div class="bar-label">1 min</div>
+                        <div class="bar-container">
+                            <div class="bar meme1-bar" style="height: 45px">45%</div>
+                            <div class="bar meme2-bar" style="height: 55px">55%</div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <div class="bar-label">2 min</div>
+                        <div class="bar-container">
+                            <div class="bar meme1-bar" style="height: 52px">52%</div>
+                            <div class="bar meme2-bar" style="height: 48px">48%</div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <div class="bar-label">3 min</div>
+                        <div class="bar-container">
+                            <div class="bar meme1-bar" style="height: 58px">58%</div>
+                            <div class="bar meme2-bar" style="height: 42px">42%</div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <div class="bar-label">4 min</div>
+                        <div class="bar-container">
+                            <div class="bar meme1-bar" style="height: 63px">63%</div>
+                            <div class="bar meme2-bar" style="height: 37px">37%</div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <div class="bar-label">5 min</div>
+                        <div class="bar-container">
+                            <div class="bar meme1-bar" style="height: 65px">65%</div>
+                            <div class="bar meme2-bar" style="height: 35px">35%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/battles.js"></script>
+<script>
+function vote(memeNumber) {
+    alert('Vote cast for meme ' + memeNumber);
+}
+
+function showBattleTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    document.querySelectorAll('.battle-tab-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    document.getElementById(tab + 'Tab').classList.add('active');
+}
+
+function addComment() {
+    const input = document.getElementById('commentInput');
+    if(input.value.trim()) {
+        alert('Comment added: ' + input.value);
+        input.value = '';
+    }
+}
+
+function placePrediction(meme) {
+    alert('Prediction placed for meme ' + meme);
+}
+
+function logout() {
+    window.location.href = 'login.html';
+}
+</script>
+
+</body>
+</html>

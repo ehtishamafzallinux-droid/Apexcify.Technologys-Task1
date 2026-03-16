@@ -1,0 +1,280 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Dashboard</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 📊 DASHBOARD MAIN -->
+<section class="dashboard">
+    <!-- Welcome Section -->
+    <div class="welcome-section">
+        <div>
+            <h1>Welcome back, <span class="gradient-text" id="displayName">Memer</span>! 👋</h1>
+            <p>Ready to create some epic memes and win battles?</p>
+        </div>
+        <div class="quick-actions">
+            <button class="btn-primary" onclick="window.location.href='create-meme.html'">
+                <i class="fas fa-plus"></i> Create Meme
+            </button>
+            <button class="btn-secondary" onclick="window.location.href='battle-page.html'">
+                <i class="fas fa-sword"></i> Join Battle
+            </button>
+        </div>
+    </div>
+    
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">⚔️</div>
+            <div class="stat-info">
+                <h3 id="battlesWon">47</h3>
+                <p>Battles Won</p>
+            </div>
+            <div class="stat-trend up">+12%</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">🎨</div>
+            <div class="stat-info">
+                <h3 id="memesCreated">156</h3>
+                <p>Memes Created</p>
+            </div>
+            <div class="stat-trend up">+23%</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <h3 id="followers">1.2k</h3>
+                <p>Followers</p>
+            </div>
+            <div class="stat-trend up">+5%</div>
+        </div>
+        
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+                <h3 id="coins">5,678</h3>
+                <p>LOL Coins</p>
+            </div>
+            <div class="stat-trend">+0%</div>
+        </div>
+    </div>
+    
+    <!-- Two Column Layout -->
+    <div class="dashboard-grid">
+        <!-- Left Column - Recent Battles -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-clock"></i> Recent Battles</h2>
+                <a href="battle-history.html">View All →</a>
+            </div>
+            
+            <div class="recent-battles" id="recentBattles">
+                <!-- Battle 1 -->
+                <div class="battle-item">
+                    <div class="battle-info">
+                        <span class="battle-topic">#MondayMeltdown</span>
+                        <span class="battle-result win">WON 🏆</span>
+                    </div>
+                    <div class="battle-meta">
+                        <span><i class="fas fa-calendar"></i> 2h ago</span>
+                        <span><i class="fas fa-vote-yea"></i> 1,234 votes</span>
+                    </div>
+                </div>
+                
+                <!-- Battle 2 -->
+                <div class="battle-item">
+                    <div class="battle-info">
+                        <span class="battle-topic">#RelationshipGoals</span>
+                        <span class="battle-result loss">LOST</span>
+                    </div>
+                    <div class="battle-meta">
+                        <span><i class="fas fa-calendar"></i> Yesterday</span>
+                        <span><i class="fas fa-vote-yea"></i> 876 votes</span>
+                    </div>
+                </div>
+                
+                <!-- Battle 3 -->
+                <div class="battle-item">
+                    <div class="battle-info">
+                        <span class="battle-topic">#WorkFromHome</span>
+                        <span class="battle-result win">WON 🏆</span>
+                    </div>
+                    <div class="battle-meta">
+                        <span><i class="fas fa-calendar"></i> 2 days ago</span>
+                        <span><i class="fas fa-vote-yea"></i> 2,345 votes</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column - Notifications -->
+        <div class="dashboard-card">
+            <div class="card-header">
+                <h2><i class="fas fa-bell"></i> Notifications</h2>
+                <a href="notification.html">View All →</a>
+            </div>
+            
+            <div class="notification-list" id="notification">
+                <!-- Notification 1 -->
+                <div class="notification-item unread">
+                    <div class="notification-icon">❤️</div>
+                    <div class="notification-content">
+                        <p><strong>@memeKing</strong> liked your meme</p>
+                        <span class="time">5 min ago</span>
+                    </div>
+                </div>
+                
+                <!-- Notification 2 -->
+                <div class="notification-item">
+                    <div class="notification-icon">⚔️</div>
+                    <div class="notification-content">
+                        <p>Your battle starts in <strong>10 minutes</strong></p>
+                        <span class="time">15 min ago</span>
+                    </div>
+                </div>
+                
+                <!-- Notification 3 -->
+                <div class="notification-item">
+                    <div class="notification-icon">🏆</div>
+                    <div class="notification-content">
+                        <p>You won <strong>500 LOL Coins</strong>!</p>
+                        <span class="time">1 hour ago</span>
+                    </div>
+                </div>
+                
+                <!-- Notification 4 -->
+                <div class="notification-item">
+                    <div class="notification-icon">👥</div>
+                    <div class="notification-content">
+                        <p><strong>@roastQueen</strong> started following you</p>
+                        <span class="time">3 hours ago</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Popular Memes Section -->
+    <div class="dashboard-card">
+        <div class="card-header">
+            <h2><i class="fas fa-fire"></i> Your Popular Memes</h2>
+            <a href="profile.html">View Profile →</a>
+        </div>
+        
+        <div class="memes-grid" id="popularMemes">
+            <!-- Meme 1 -->
+            <div class="meme-card-small">
+                <img src="assets/images/meme1.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/150?text=😂'">
+                <div class="meme-stats">
+                    <span><i class="fas fa-heart"></i> 234</span>
+                    <span><i class="fas fa-comment"></i> 45</span>
+                </div>
+            </div>
+            
+            <!-- Meme 2 -->
+            <div class="meme-card-small">
+                <img src="assets/images/meme2.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/150?text=🤣'">
+                <div class="meme-stats">
+                    <span><i class="fas fa-heart"></i> 567</span>
+                    <span><i class="fas fa-comment"></i> 89</span>
+                </div>
+            </div>
+            
+            <!-- Meme 3 -->
+            <div class="meme-card-small">
+                <img src="assets/images/meme3.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/150?text=😭'">
+                <div class="meme-stats">
+                    <span><i class="fas fa-heart"></i> 123</span>
+                    <span><i class="fas fa-comment"></i> 23</span>
+                </div>
+            </div>
+            
+            <!-- Meme 4 -->
+            <div class="meme-card-small">
+                <img src="assets/images/meme4.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/150?text=😤'">
+                <div class="meme-stats">
+                    <span><i class="fas fa-heart"></i> 890</span>
+                    <span><i class="fas fa-comment"></i> 156</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Check if user is logged in
+    if (!auth.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    // Load user data
+    loadUserData();
+});
+
+function loadUserData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+        document.getElementById('displayName').textContent = user.username;
+    }
+}
+
+function logout() {
+    auth.logout();
+}
+</script>
+
+</body>
+</html>

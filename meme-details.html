@@ -1,0 +1,482 @@
+<!-- meme-details.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Meme Details</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/create-meme.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <img src="assets/images/logo.jpg" alt="MemeWars" style="height: 50px; cursor: pointer;" onclick="window.location.href='index.html'">
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 📸 MEME DETAILS SECTION -->
+<section class="meme-details">
+    <div class="meme-details-container">
+        <!-- Left Side - Meme Image -->
+        <div class="meme-image-section">
+            <div class="meme-image">
+                <img src="assets/images/avatars/avatar1.jpg" alt="Meme" id="memeImage">
+            </div>
+            
+            <div class="meme-info">
+                <div class="meme-creator-info">
+                    <img src="assets/images/avatars/creator1.jpg" alt="Creator" class="creator-avatar">
+                    <div>
+                        <h3>@memeKing</h3>
+                        <span class="post-time">Posted 2 hours ago</span>
+                    </div>
+                </div>
+                
+                <div class="meme-caption">
+                    <p>Monday Mood 😂 #meme #funny</p>
+                </div>
+                
+                <div class="meme-stats-row">
+                    <div class="stat" onclick="showTab('likes')">
+                        <i class="fas fa-heart"></i> <span id="likesCount">1,234</span> likes
+                    </div>
+                    <div class="stat" onclick="showTab('comments')">
+                        <i class="fas fa-comment"></i> <span id="commentsCount">45</span> comments
+                    </div>
+                    <div class="stat">
+                        <i class="fas fa-eye"></i> <span id="viewsCount">5.6K</span> views
+                    </div>
+                </div>
+                
+                <div class="meme-actions">
+                    <button class="btn-like" onclick="likeMeme()">
+                        <i class="far fa-heart"></i> Like
+                    </button>
+                    <button class="btn-comment" onclick="focusComment()">
+                        <i class="far fa-comment"></i> Comment
+                    </button>
+                    <button class="btn-share" onclick="shareMeme()">
+                        <i class="far fa-share-square"></i> Share
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Side - Likes/Comments -->
+        <div class="meme-interactions-section">
+            <!-- Tabs -->
+            <div class="interaction-tabs">
+                <button class="tab-btn active" id="likesTabBtn" onclick="showTab('likes')">
+                    <i class="fas fa-heart"></i> Likes <span class="count">1.2K</span>
+                </button>
+                <button class="tab-btn" id="commentsTabBtn" onclick="showTab('comments')">
+                    <i class="fas fa-comment"></i> Comments <span class="count">45</span>
+                </button>
+            </div>
+            
+            <!-- Likes Tab -->
+            <div class="tab-content active" id="likesTab">
+                <div class="users-list">
+                    <div class="user-item">
+                        <img src="assets/images/avatars/avatar2.jpg" alt="User">
+                        <div class="user-info">
+                            <strong>@roastQueen</strong>
+                            <span>Follows you</span>
+                        </div>
+                        <button class="btn-follow">Follow</button>
+                    </div>
+                    
+                    <div class="user-item">
+                        <img src="assets/images/avatars/avatar3.jpg" alt="User">
+                        <div class="user-info">
+                            <strong>@comicBaba</strong>
+                        </div>
+                        <button class="btn-follow following">Following</button>
+                    </div>
+                    
+                    <div class="user-item">
+                        <img src="assets/images/avatars/avatar4.jpg" alt="User">
+                        <div class="user-info">
+                            <strong>@laughRiot</strong>
+                        </div>
+                        <button class="btn-follow">Follow</button>
+                    </div>
+                    
+                    <div class="user-item">
+                        <img src="assets/images/avatars/avatar5.jpg" alt="User">
+                        <div class="user-info">
+                            <strong>@memeDoctor</strong>
+                        </div>
+                        <button class="btn-follow">Follow</button>
+                    </div>
+                    
+                    <div class="user-item">
+                        <img src="assets/images/avatars/avatar6.jpg" alt="User">
+                        <div class="user-info">
+                            <strong>@roastMaster</strong>
+                            <span>Popular creator</span>
+                        </div>
+                        <button class="btn-follow following">Following</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Comments Tab -->
+            <div class="tab-content" id="commentsTab">
+                <div class="comments-section">
+                    <!-- Add Comment -->
+                    <div class="add-comment">
+                        <img src="assets/images/avatars/avatar1.jpg" alt="You">
+                        <input type="text" id="commentInput" placeholder="Add a comment..." onkeypress="handleCommentKey(event)">
+                        <button onclick="addComment()">Post</button>
+                    </div>
+                    
+                    <!-- Comments List -->
+                    <div class="comments-list" id="commentsList">
+                        <div class="comment-item">
+                            <img src="assets/images/avatars/avatar2.jpg" alt="User">
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <strong>@roastQueen</strong>
+                                    <span class="comment-time">2 hours ago</span>
+                                </div>
+                                <p>This is hilarious! 😂</p>
+                                <div class="comment-actions">
+                                    <button onclick="likeComment(1)"><i class="far fa-heart"></i> 12</button>
+                                    <button onclick="replyToComment(1)">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comment-item">
+                            <img src="assets/images/avatars/avatar3.jpg" alt="User">
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <strong>@comicBaba</strong>
+                                    <span class="comment-time">1 hour ago</span>
+                                </div>
+                                <p>Best meme of the week! 🔥</p>
+                                <div class="comment-actions">
+                                    <button onclick="likeComment(2)"><i class="far fa-heart"></i> 8</button>
+                                    <button onclick="replyToComment(2)">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="comment-item">
+                            <img src="assets/images/avatars/avatar4.jpg" alt="User">
+                            <div class="comment-content">
+                                <div class="comment-header">
+                                    <strong>@laughRiot</strong>
+                                    <span class="comment-time">30 min ago</span>
+                                </div>
+                                <p>🤣🤣🤣</p>
+                                <div class="comment-actions">
+                                    <button onclick="likeComment(3)"><i class="far fa-heart"></i> 5</button>
+                                    <button onclick="replyToComment(3)">Reply</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Quick CSS for meme-details */
+.meme-details {
+    max-width: 1200px;
+    margin: 100px auto 50px;
+    padding: 0 20px;
+}
+
+.meme-details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.meme-image-section img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.meme-info {
+    margin-top: 20px;
+}
+
+.meme-creator-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.creator-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.meme-stats-row {
+    display: flex;
+    gap: 30px;
+    margin: 20px 0;
+}
+
+.meme-stats-row .stat {
+    cursor: pointer;
+    color: #f3ec78;
+}
+
+.meme-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.meme-actions button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+.interaction-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 10px;
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+}
+
+.tab-btn.active {
+    color: #f3ec78;
+    border-bottom: 2px solid #f3ec78;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.users-list {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.user-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.user-item img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-info span {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.6);
+}
+
+.btn-follow {
+    padding: 5px 15px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-follow.following {
+    background: #10b981;
+    color: white;
+}
+
+.comments-list {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.comment-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.comment-item img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.comment-content {
+    flex: 1;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+
+.comment-time {
+    font-size: 0.7rem;
+    color: rgba(255,255,255,0.5);
+}
+
+.comment-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
+}
+
+.comment-actions button {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    cursor: pointer;
+}
+
+.add-comment {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.add-comment img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.add-comment input {
+    flex: 1;
+    padding: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50px;
+    color: white;
+}
+
+.add-comment button {
+    padding: 10px 20px;
+    background: linear-gradient(45deg, #f093fb, #f5576c);
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .meme-details-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+let currentTab = 'likes';
+
+document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const memeId = urlParams.get('id') || '1';
+    const tab = urlParams.get('tab') || 'likes';
+    
+    loadMemeData(memeId);
+    
+    // Open the specified tab
+    if (tab === 'comments') {
+        showTab('comments');
+    } else {
+        showTab('likes');
+    }
+});
+
+function loadMemeData(memeId) {
+    console.log('Loading meme:', memeId);
+    // Yahan API se data load karo
+}
+
+function showTab(tab) {
+    currentTab = tab;
+    
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    
+    if (tab === 'likes') {
+        document.querySelectorAll('.tab-btn')[0].classList.add('active');
+        document.getElementById('likesTab').classList.add('active');
+    } else {
+        document.querySelectorAll('.tab-btn')[1].classList.add('active');
+        document.getElementById('commentsTab').classList.add('active');
+    }
+}
+
+// Notification se call karne ke liye function
+function viewMemeDetails(memeId, defaultTab) {
+    window.location.href = `meme-details.html?id=${memeId}&tab=${defaultTab}`;
+}
+</script>
+
+</body>
+</html>

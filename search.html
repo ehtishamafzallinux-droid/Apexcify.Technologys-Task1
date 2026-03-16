@@ -1,0 +1,339 @@
+<!-- search.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Search</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/search.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.0.0/css/all.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 🔍 SEARCH SECTION -->
+<section class="search-page">
+    <div class="search-header">
+        <h1 class="gradient-text">🔍 Search</h1>
+        <p>Find memers, memes, and battles</p>
+    </div>
+    
+    <!-- Search Bar -->
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search for users, memes, topics..." onkeyup="performSearch()">
+            <button class="btn-clear" onclick="clearSearch()" id="clearBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        
+        <!-- Filters -->
+        <div class="search-filters">
+            <button class="filter-btn active" onclick="filterSearch('all')">All</button>
+            <button class="filter-btn" onclick="filterSearch('users')">Users</button>
+            <button class="filter-btn" onclick="filterSearch('memes')">Memes</button>
+            <button class="filter-btn" onclick="filterSearch('battles')">Battles</button>
+        </div>
+    </div>
+    
+    <!-- Search Results -->
+    <div class="search-results" id="searchResults">
+        <!-- Recent Searches (shown when no search) -->
+        <div class="recent-searches" id="recentSearches">
+            <div class="recent-header">
+                <h3>Recent Searches</h3>
+                <button class="btn-text" onclick="clearRecent()">Clear All</button>
+            </div>
+            
+            <div class="recent-list">
+                <div class="recent-item" onclick="searchAgain('@memeKing')">
+                    <i class="fas fa-history"></i>
+                    <span>@memeKing</span>
+                    <button class="btn-remove" onclick="removeRecent(event, '@memeKing')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="recent-item" onclick="searchAgain('funny memes')">
+                    <i class="fas fa-history"></i>
+                    <span>funny memes</span>
+                    <button class="btn-remove" onclick="removeRecent(event, 'funny memes')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="recent-item" onclick="searchAgain('#MondayMeltdown')">
+                    <i class="fas fa-history"></i>
+                    <span>#MondayMeltdown</span>
+                    <button class="btn-remove" onclick="removeRecent(event, '#MondayMeltdown')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Results will be displayed here -->
+        <div class="results-container" id="resultsContainer" style="display: none;">
+            <!-- User Results -->
+            <div class="result-section" id="userResults">
+                <h3>Users <span class="result-count">3 found</span></h3>
+                <div class="users-grid">
+                    <div class="user-result" onclick="viewProfile('@memeKing')">
+                        <div class="user-avatar">
+                            <div class="avatar-placeholder">👑</div>
+                        </div>
+                        <div class="user-info">
+                            <h4>@memeKing</h4>
+                            <p>50.2K wins • 12K followers</p>
+                        </div>
+                        <button class="btn-follow" onclick="toggleFollow(event)">Follow</button>
+                    </div>
+                    
+                    <div class="user-result" onclick="viewProfile('@roastQueen')">
+                        <div class="user-avatar">
+                            <div class="avatar-placeholder">👸</div>
+                        </div>
+                        <div class="user-info">
+                            <h4>@roastQueen</h4>
+                            <p>45.1K wins • 8K followers</p>
+                        </div>
+                        <button class="btn-follow" onclick="toggleFollow(event)">Follow</button>
+                    </div>
+                    
+                    <div class="user-result" onclick="viewProfile('@comicBaba')">
+                        <div class="user-avatar">
+                            <div class="avatar-placeholder">🧔</div>
+                        </div>
+                        <div class="user-info">
+                            <h4>@comicBaba</h4>
+                            <p>40.3K wins • 6K followers</p>
+                        </div>
+                        <button class="btn-follow" onclick="toggleFollow(event)">Follow</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Meme Results -->
+            <div class="result-section" id="memeResults">
+                <h3>Memes <span class="result-count">4 found</span></h3>
+                <div class="memes-grid">
+                    <div class="meme-result" onclick="viewMeme(1)">
+                        <img src="assets/images/meme1.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/200?text=😂'">
+                        <div class="meme-info">
+                            <p class="meme-title">Monday Mood</p>
+                            <span class="meme-stats">❤️ 1.2K</span>
+                        </div>
+                    </div>
+                    
+                    <div class="meme-result" onclick="viewMeme(2)">
+                        <img src="assets/images/meme2.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/200?text=🤣'">
+                        <div class="meme-info">
+                            <p class="meme-title">Work From Home</p>
+                            <span class="meme-stats">❤️ 987</span>
+                        </div>
+                    </div>
+                    
+                    <div class="meme-result" onclick="viewMeme(3)">
+                        <img src="assets/images/meme3.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/200?text=😭'">
+                        <div class="meme-info">
+                            <p class="meme-title">Exam Struggles</p>
+                            <span class="meme-stats">❤️ 756</span>
+                        </div>
+                    </div>
+                    
+                    <div class="meme-result" onclick="viewMeme(4)">
+                        <img src="assets/images/meme4.jpg" alt="Meme" onerror="this.src='https://via.placeholder.com/200?text=😤'">
+                        <div class="meme-info">
+                            <p class="meme-title">Relationship Goals</p>
+                            <span class="meme-stats">❤️ 2.1K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Battle Results -->
+            <div class="result-section" id="battleResults">
+                <h3>Battles <span class="result-count">2 found</span></h3>
+                <div class="battles-grid">
+                    <div class="battle-result" onclick="viewBattle(1)">
+                        <div class="battle-info">
+                            <h4>#MondayMeltdown</h4>
+                            <p class="battle-status live">🔴 LIVE</p>
+                        </div>
+                        <div class="battle-participants">
+                            <span>@memeKing vs @roastQueen</span>
+                            <span class="battle-votes">1.2K voting</span>
+                        </div>
+                    </div>
+                    
+                    <div class="battle-result" onclick="viewBattle(2)">
+                        <div class="battle-info">
+                            <h4>#RelationshipGoals</h4>
+                            <p class="battle-status trending">🔥 TRENDING</p>
+                        </div>
+                        <div class="battle-participants">
+                            <span>@comicBaba vs @laughRiot</span>
+                            <span class="battle-votes">2.5K voting</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script>
+let currentFilter = 'all';
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (!auth.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    loadUserData();
+});
+
+function loadUserData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+    }
+}
+
+function performSearch() {
+    const query = document.getElementById('searchInput').value.trim();
+    const recentSearches = document.getElementById('recentSearches');
+    const resultsContainer = document.getElementById('resultsContainer');
+    const clearBtn = document.getElementById('clearBtn');
+    
+    if (query.length > 0) {
+        recentSearches.style.display = 'none';
+        resultsContainer.style.display = 'block';
+        clearBtn.style.display = 'block';
+        
+        // In real app, fetch search results from API
+        filterSearch(currentFilter);
+        
+        // Add to recent searches (if not already there)
+        addToRecent(query);
+    } else {
+        recentSearches.style.display = 'block';
+        resultsContainer.style.display = 'none';
+        clearBtn.style.display = 'none';
+    }
+}
+
+function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    performSearch();
+}
+
+function filterSearch(filter) {
+    currentFilter = filter;
+    
+    // Update active filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Show/hide result sections
+    const userResults = document.getElementById('userResults');
+    const memeResults = document.getElementById('memeResults');
+    const battleResults = document.getElementById('battleResults');
+    
+    userResults.style.display = (filter === 'all' || filter === 'users') ? 'block' : 'none';
+    memeResults.style.display = (filter === 'all' || filter === 'memes') ? 'block' : 'none';
+    battleResults.style.display = (filter === 'all' || filter === 'battles') ? 'block' : 'none';
+}
+
+function addToRecent(query) {
+    // In real app, save to localStorage
+    console.log('Added to recent:', query);
+}
+
+function clearRecent() {
+    document.querySelector('.recent-list').innerHTML = '';
+}
+
+function removeRecent(event, query) {
+    event.stopPropagation();
+    event.currentTarget.closest('.recent-item').remove();
+}
+
+function searchAgain(query) {
+    document.getElementById('searchInput').value = query;
+    performSearch();
+}
+
+function viewProfile(username) {
+    window.location.href = `profile.html?user=${username}`;
+}
+
+function viewMeme(memeId) {
+    window.location.href = `meme.html?id=${memeId}`;
+}
+
+function viewBattle(battleId) {
+    window.location.href = `battle-page.html?id=${battleId}`;
+}
+
+function toggleFollow(event) {
+    event.stopPropagation();
+    const btn = event.currentTarget;
+    if (btn.textContent === 'Follow') {
+        btn.textContent = 'Following';
+        btn.classList.add('following');
+    } else {
+        btn.textContent = 'Follow';
+        btn.classList.remove('following');
+    }
+}
+
+function logout() {
+    auth.logout();
+}
+</script>
+
+</body>
+</html>

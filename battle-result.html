@@ -1,0 +1,381 @@
+<!-- battle-result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Battle Results</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/battle-result.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 🏆 BATTLE RESULTS SECTION -->
+<section class="battle-result">
+    <!-- Results Header -->
+    <div class="results-header">
+        <div class="confetti">
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+            <div class="confetti-piece"></div>
+        </div>
+        
+        <span class="results-badge">🏆 BATTLE COMPLETED</span>
+        <h1 class="gradient-text">Monday Meltdown Results</h1>
+        <p class="battle-date">February 24, 2024 • 1,234 voters</p>
+    </div>
+    
+    <!-- Winner Announcement -->
+    <div class="winner-announcement">
+        <div class="winner-crown">👑</div>
+        <h2>WINNER</h2>
+        <div class="winner-card">
+            <div class="winner-avatar">
+                <img src="assets/images/winner.jpg" alt="Winner" onerror="this.src='https://via.placeholder.com/150?text=👤'">
+                <div class="winner-badge">#1</div>
+            </div>
+            <div class="winner-info">
+                <h3>@memeKing</h3>
+                <div class="winner-stats">
+                    <span><i class="fas fa-trophy"></i> 1,234 votes</span>
+                    <span><i class="fas fa-fire"></i> 65% win rate</span>
+                </div>
+                <div class="winner-prize">
+                    <i class="fas fa-coins"></i>
+                    <span>500 LOL Coins</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Battle Comparison -->
+    <div class="battle-comparison">
+        <h2>Battle Breakdown</h2>
+        
+        <div class="comparison-cards">
+            <!-- Winner -->
+            <div class="comparison-card winner">
+                <div class="comparison-header">
+                    <span class="rank">#1</span>
+                    <h3>@memeKing</h3>
+                    <span class="badge winner-badge">WINNER</span>
+                </div>
+                
+                <div class="meme-preview">
+                    <img src="assets/images/winner-meme.jpg" alt="Winner Meme" onerror="this.src='https://via.placeholder.com/300?text=😂+Winner+Meme'">
+                </div>
+                
+                <div class="vote-stats">
+                    <div class="stat-row">
+                        <span>Total Votes</span>
+                        <strong>1,234</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Vote Percentage</span>
+                        <strong>65%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 65%"></div>
+                    </div>
+                </div>
+                
+                <div class="prize-details">
+                    <h4>Prizes Won</h4>
+                    <div class="prize-list">
+                        <div class="prize-item">
+                            <i class="fas fa-coins"></i>
+                            <span>500 LOL Coins</span>
+                        </div>
+                        <div class="prize-item">
+                            <i class="fas fa-medal"></i>
+                            <span>Gold Medal</span>
+                        </div>
+                        <div class="prize-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>+50 Leaderboard Points</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Runner Up -->
+            <div class="comparison-card runner-up">
+                <div class="comparison-header">
+                    <span class="rank">#2</span>
+                    <h3>@roastQueen</h3>
+                    <span class="badge runner-badge">RUNNER UP</span>
+                </div>
+                
+                <div class="meme-preview">
+                    <img src="assets/images/runner-meme.jpg" alt="Runner Up Meme" onerror="this.src='https://via.placeholder.com/300?text=🤣+Runner+Up'">
+                </div>
+                
+                <div class="vote-stats">
+                    <div class="stat-row">
+                        <span>Total Votes</span>
+                        <strong>876</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Vote Percentage</span>
+                        <strong>35%</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 35%"></div>
+                    </div>
+                </div>
+                
+                <div class="prize-details">
+                    <h4>Prizes Won</h4>
+                    <div class="prize-list">
+                        <div class="prize-item">
+                            <i class="fas fa-coins"></i>
+                            <span>200 LOL Coins</span>
+                        </div>
+                        <div class="prize-item">
+                            <i class="fas fa-medal"></i>
+                            <span>Silver Medal</span>
+                        </div>
+                        <div class="prize-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>+20 Leaderboard Points</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Battle Statistics -->
+    <div class="battle-stats">
+        <h2>Battle Statistics</h2>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">👥</div>
+                <div class="stat-content">
+                    <span class="stat-value">1,234</span>
+                    <span class="stat-label">Total Voters</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-content">
+                    <span class="stat-value">246</span>
+                    <span class="stat-label">Avg Votes/Min</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">💬</div>
+                <div class="stat-content">
+                    <span class="stat-value">247</span>
+                    <span class="stat-label">Comments</span>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">👀</div>
+                <div class="stat-content">
+                    <span class="stat-value">3.4k</span>
+                    <span class="stat-label">Total Viewers</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Vote Timeline -->
+        <div class="vote-timeline">
+            <h3>Vote Timeline</h3>
+            <div class="timeline-chart">
+                <div class="timeline-bar">
+                    <span class="time-label">Start</span>
+                    <div class="bar-container">
+                        <div class="bar winner-bar" style="height: 40px">40%</div>
+                        <div class="bar runner-bar" style="height: 60px">60%</div>
+                    </div>
+                </div>
+                <div class="timeline-bar">
+                    <span class="time-label">1 min</span>
+                    <div class="bar-container">
+                        <div class="bar winner-bar" style="height: 45px">45%</div>
+                        <div class="bar runner-bar" style="height: 55px">55%</div>
+                    </div>
+                </div>
+                <div class="timeline-bar">
+                    <span class="time-label">2 min</span>
+                    <div class="bar-container">
+                        <div class="bar winner-bar" style="height: 52px">52%</div>
+                        <div class="bar runner-bar" style="height: 48px">48%</div>
+                    </div>
+                </div>
+                <div class="timeline-bar">
+                    <span class="time-label">3 min</span>
+                    <div class="bar-container">
+                        <div class="bar winner-bar" style="height: 58px">58%</div>
+                        <div class="bar runner-bar" style="height: 42px">42%</div>
+                    </div>
+                </div>
+                <div class="timeline-bar">
+                    <span class="time-label">4 min</span>
+                    <div class="bar-container">
+                        <div class="bar winner-bar" style="height: 63px">63%</div>
+                        <div class="bar runner-bar" style="height: 37px">37%</div>
+                    </div>
+                </div>
+                <div class="timeline-bar">
+                    <span class="time-label">End</span>
+                    <div class="bar-container">
+                        <div class="bar winner-bar" style="height: 65px">65%</div>
+                        <div class="bar runner-bar" style="height: 35px">35%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Top Comments -->
+    <div class="top-comments">
+        <h2>Top Comments</h2>
+        
+        <div class="comments-grid">
+            <div class="comment-card">
+                <div class="comment-header">
+                    <img src="assets/images/user1.jpg" alt="User" onerror="this.src='https://via.placeholder.com/40?text=👤'">
+                    <div>
+                        <strong>@memeLover</strong>
+                        <span class="comment-time">2 hours ago</span>
+                    </div>
+                    <span class="comment-likes">❤️ 234</span>
+                </div>
+                <p class="comment-text">"Well deserved win! Best meme of the week! 🔥"</p>
+            </div>
+            
+            <div class="comment-card">
+                <div class="comment-header">
+                    <img src="assets/images/user2.jpg" alt="User" onerror="this.src='https://via.placeholder.com/40?text=👤'">
+                    <div>
+                        <strong>@roastMaster</strong>
+                        <span class="comment-time">1 hour ago</span>
+                    </div>
+                    <span class="comment-likes">❤️ 156</span>
+                </div>
+                <p class="comment-text">"Both were great but the winner was next level!"</p>
+            </div>
+            
+            <div class="comment-card">
+                <div class="comment-header">
+                    <img src="assets/images/user3.jpg" alt="User" onerror="this.src='https://via.placeholder.com/40?text=👤'">
+                    <div>
+                        <strong>@funnyBone</strong>
+                        <span class="comment-time">30 min ago</span>
+                    </div>
+                    <span class="comment-likes">❤️ 89</span>
+                </div>
+                <p class="comment-text">"Can't wait for the next battle! 🎭"</p>
+            </div>
+        </div>
+    </div>
+    
+   <!-- Results Actions -->
+<div class="results-actions">
+    <button class="btn-secondary btn-large" onclick="window.location.href='battle-page.html'">
+        <i class="fas fa-sword"></i> Join Next Battle
+    </button>
+    <button class="btn-primary btn-large" onclick="window.location.href='create-meme.html'">
+        <i class="fas fa-plus"></i> Create Meme
+    </button>
+    <button class="btn-secondary btn-large" onclick="shareResults()">
+        <i class="fas fa-share"></i> Share Results
+    </button>
+</div>
+</section>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    loadUserData();
+    loadBattleResults();
+});
+
+function loadUserData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+    }
+}
+
+function loadBattleResults() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const battleId = urlParams.get('id') || '1';
+    
+    // In real app, fetch battle results from API
+    console.log('Loading results for battle:', battleId);
+    
+    // Simulate loading
+    showNotification('Battle results loaded!', 'success');
+}
+
+function shareResults() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'MemeWars Battle Results',
+            text: 'Check out who won the Monday Meltdown battle!',
+            url: window.location.href
+        });
+    } else {
+        // Fallback
+        navigator.clipboard.writeText(window.location.href);
+        showNotification('Link copied to clipboard!', 'success');
+    }
+}
+
+function logout() {
+    auth.logout();
+}
+</script>
+
+</body>
+</html>

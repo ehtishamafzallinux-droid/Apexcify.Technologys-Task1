@@ -1,0 +1,498 @@
+<!-- battle-history.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemeWars - Battle History</title>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/battle-history.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<!-- 🎪 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h1 class="gradient-text" onclick="window.location.href='index.html'">🎭 MemeWars</h1>
+        </div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="battle-page.html">Battles</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+        </div>
+        
+        <div class="nav-buttons">
+            <span class="user-name" id="usernameDisplay">@username</span>
+            <button class="btn-secondary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </button>
+        </div>
+        
+        <div class="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+</nav>
+
+<!-- 📜 BATTLE HISTORY SECTION -->
+<section class="battle-history">
+    <!-- Header -->
+    <div class="history-header">
+        <h1 class="gradient-text">📜 Battle History</h1>
+        <p>Your past battles and achievements</p>
+    </div>
+    
+    <!-- Stats Summary -->
+    <div class="history-stats">
+        <div class="stat-box">
+            <span class="stat-value" id="totalBattles">47</span>
+            <span class="stat-label">Total Battles</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value" id="wins">32</span>
+            <span class="stat-label">Wins</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value" id="winRate">68%</span>
+            <span class="stat-label">Win Rate</span>
+        </div>
+        <div class="stat-box">
+            <span class="stat-value" id="totalCoins">12,450</span>
+            <span class="stat-label">Coins Earned</span>
+        </div>
+    </div>
+    
+    <!-- Filters -->
+    <div class="history-filters">
+        <div class="filter-tabs">
+            <button class="filter-btn active" onclick="filterHistory('all')">All Battles</button>
+            <button class="filter-btn" onclick="filterHistory('won')">Won</button>
+            <button class="filter-btn" onclick="filterHistory('lost')">Lost</button>
+            <button class="filter-btn" onclick="filterHistory('month')">This Month</button>
+        </div>
+        
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search battles..." onkeyup="searchBattles(this.value)">
+        </div>
+    </div>
+    
+    <!-- Battles List -->
+    <div class="battles-list" id="battlesList">
+        <!-- Battle Card 1 - Won -->
+        <div class="battle-card won" data-status="won" data-date="2024-02-24">
+            <div class="battle-card-header">
+                <div class="battle-topic">
+                    <h3>#MondayMeltdown</h3>
+                    <span class="battle-badge win">🏆 WON</span>
+                </div>
+                <span class="battle-date">Feb 24, 2024</span>
+            </div>
+            
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/meme1.jpg" alt="Your Meme" onerror="this.src='https://via.placeholder.com/100?text=😂'">
+                    <span class="vs-small">VS</span>
+                    <img src="assets/images/meme2.jpg" alt="Opponent Meme" onerror="this.src='https://via.placeholder.com/100?text=🤣'">
+                </div>
+                
+                <div class="battle-stats">
+                    <div class="stat-row">
+                        <span>Your Votes</span>
+                        <strong>1,234</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Opponent Votes</span>
+                        <strong>876</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress won" style="width: 58%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="battle-footer">
+                <div class="rewards">
+                    <span class="reward-item">
+                        <i class="fas fa-coins"></i> +500 coins
+                    </span>
+                    <span class="reward-item">
+                        <i class="fas fa-chart-line"></i> +50 pts
+                    </span>
+                </div>
+                <button class="btn-small" onclick="viewBattleDetails(1)">
+                    View Details →
+                </button>
+            </div>
+        </div>
+        
+        <!-- Battle Card 2 - Lost -->
+        <div class="battle-card lost" data-status="lost" data-date="2024-02-22">
+            <div class="battle-card-header">
+                <div class="battle-topic">
+                    <h3>#RelationshipGoals</h3>
+                    <span class="battle-badge lost">❌ LOST</span>
+                </div>
+                <span class="battle-date">Feb 22, 2024</span>
+            </div>
+            
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/meme3.jpg" alt="Your Meme" onerror="this.src='https://via.placeholder.com/100?text=😭'">
+                    <span class="vs-small">VS</span>
+                    <img src="assets/images/meme4.jpg" alt="Opponent Meme" onerror="this.src='https://via.placeholder.com/100?text=😤'">
+                </div>
+                
+                <div class="battle-stats">
+                    <div class="stat-row">
+                        <span>Your Votes</span>
+                        <strong>567</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Opponent Votes</span>
+                        <strong>1,234</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress lost" style="width: 32%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="battle-footer">
+                <div class="rewards">
+                    <span class="reward-item">
+                        <i class="fas fa-coins"></i> +100 coins
+                    </span>
+                    <span class="reward-item">
+                        <i class="fas fa-chart-line"></i> +10 pts
+                    </span>
+                </div>
+                <button class="btn-small" onclick="viewBattleDetails(2)">
+                    View Details →
+                </button>
+            </div>
+        </div>
+        
+        <!-- Battle Card 3 - Won -->
+        <div class="battle-card won" data-status="won" data-date="2024-02-20">
+            <div class="battle-card-header">
+                <div class="battle-topic">
+                    <h3>#WorkFromHome</h3>
+                    <span class="battle-badge win">🏆 WON</span>
+                </div>
+                <span class="battle-date">Feb 20, 2024</span>
+            </div>
+            
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/meme5.jpg" alt="Your Meme" onerror="this.src='https://via.placeholder.com/100?text=💻'">
+                    <span class="vs-small">VS</span>
+                    <img src="assets/images/meme6.jpg" alt="Opponent Meme" onerror="this.src='https://via.placeholder.com/100?text=🏠'">
+                </div>
+                
+                <div class="battle-stats">
+                    <div class="stat-row">
+                        <span>Your Votes</span>
+                        <strong>2,345</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Opponent Votes</span>
+                        <strong>1,234</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress won" style="width: 65%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="battle-footer">
+                <div class="rewards">
+                    <span class="reward-item">
+                        <i class="fas fa-coins"></i> +500 coins
+                    </span>
+                    <span class="reward-item">
+                        <i class="fas fa-medal"></i> Gold Medal
+                    </span>
+                </div>
+                <button class="btn-small" onclick="viewBattleDetails(3)">
+                    View Details →
+                </button>
+            </div>
+        </div>
+        
+        <!-- Battle Card 4 - Won -->
+        <div class="battle-card won" data-status="won" data-date="2024-02-18">
+            <div class="battle-card-header">
+                <div class="battle-topic">
+                    <h3>#ExamsVsLife</h3>
+                    <span class="battle-badge win">🏆 WON</span>
+                </div>
+                <span class="battle-date">Feb 18, 2024</span>
+            </div>
+            
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/meme7.jpg" alt="Your Meme" onerror="this.src='https://via.placeholder.com/100?text=📚'">
+                    <span class="vs-small">VS</span>
+                    <img src="assets/images/meme8.jpg" alt="Opponent Meme" onerror="this.src='https://via.placeholder.com/100?text=🎮'">
+                </div>
+                
+                <div class="battle-stats">
+                    <div class="stat-row">
+                        <span>Your Votes</span>
+                        <strong>1,876</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Opponent Votes</span>
+                        <strong>1,543</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress won" style="width: 55%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="battle-footer">
+                <div class="rewards">
+                    <span class="reward-item">
+                        <i class="fas fa-coins"></i> +500 coins
+                    </span>
+                    <span class="reward-item">
+                        <i class="fas fa-fire"></i> 5 win streak
+                    </span>
+                </div>
+                <button class="btn-small" onclick="viewBattleDetails(4)">
+                    View Details →
+                </button>
+            </div>
+        </div>
+        
+        <!-- Battle Card 5 - Lost -->
+        <div class="battle-card lost" data-status="lost" data-date="2024-02-15">
+            <div class="battle-card-header">
+                <div class="battle-topic">
+                    <h3>#WeekendVibes</h3>
+                    <span class="battle-badge lost">❌ LOST</span>
+                </div>
+                <span class="battle-date">Feb 15, 2024</span>
+            </div>
+            
+            <div class="battle-preview">
+                <div class="meme-preview">
+                    <img src="assets/images/meme9.jpg" alt="Your Meme" onerror="this.src='https://via.placeholder.com/100?text=🎉'">
+                    <span class="vs-small">VS</span>
+                    <img src="assets/images/meme10.jpg" alt="Opponent Meme" onerror="this.src='https://via.placeholder.com/100?text=😴'">
+                </div>
+                
+                <div class="battle-stats">
+                    <div class="stat-row">
+                        <span>Your Votes</span>
+                        <strong>987</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Opponent Votes</span>
+                        <strong>1,234</strong>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress lost" style="width: 44%"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="battle-footer">
+                <div class="rewards">
+                    <span class="reward-item">
+                        <i class="fas fa-coins"></i> +100 coins
+                    </span>
+                    <span class="reward-item">
+                        <i class="fas fa-chart-line"></i> +5 pts
+                    </span>
+                </div>
+                <button class="btn-small" onclick="viewBattleDetails(5)">
+                    View Details →
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Load More -->
+    <div class="load-more">
+        <button class="btn-secondary" onclick="loadMoreBattles()">
+            Load More Battles
+        </button>
+    </div>
+</section>
+
+<!-- Battle Details Modal -->
+<div class="modal" id="battleModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Battle Details</h2>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+        </div>
+        <div class="modal-body" id="battleModalBody">
+            <!-- Dynamic content will be loaded here -->
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript -->
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    if (!auth.isAuthenticated()) {
+        window.location.href = 'login.html';
+        return;
+    }
+    
+    loadUserData();
+    loadBattleStats();
+});
+
+function loadUserData() {
+    const user = auth.user;
+    if (user) {
+        document.getElementById('usernameDisplay').textContent = `@${user.username}`;
+    }
+}
+
+function loadBattleStats() {
+    // In real app, fetch from API
+    // For now, using static data
+    document.getElementById('totalBattles').textContent = '47';
+    document.getElementById('wins').textContent = '32';
+    document.getElementById('winRate').textContent = '68%';
+    document.getElementById('totalCoins').textContent = '12,450';
+}
+
+function filterHistory(filter) {
+    // Update active filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    const battles = document.querySelectorAll('.battle-card');
+    
+    battles.forEach(battle => {
+        if (filter === 'all') {
+            battle.style.display = 'block';
+        } else if (filter === 'won' || filter === 'lost') {
+            if (battle.dataset.status === filter) {
+                battle.style.display = 'block';
+            } else {
+                battle.style.display = 'none';
+            }
+        } else if (filter === 'month') {
+            // Simple month filter - in real app would check date
+            battle.style.display = 'block';
+        }
+    });
+    
+    showNotification(`Showing ${filter} battles`, 'info');
+}
+
+function searchBattles(query) {
+    const battles = document.querySelectorAll('.battle-card');
+    const searchTerm = query.toLowerCase();
+    
+    battles.forEach(battle => {
+        const topic = battle.querySelector('.battle-topic h3').textContent.toLowerCase();
+        if (topic.includes(searchTerm)) {
+            battle.style.display = 'block';
+        } else {
+            battle.style.display = 'none';
+        }
+    });
+}
+
+function viewBattleDetails(battleId) {
+    // In real app, fetch battle details from API
+    const modalBody = document.getElementById('battleModalBody');
+    
+    // Sample battle details
+    modalBody.innerHTML = `
+        <div class="battle-details">
+            <h3>#MondayMeltdown</h3>
+            <p class="battle-date">February 24, 2024</p>
+            
+            <div class="details-stats">
+                <div class="detail-item">
+                    <span>Your Votes</span>
+                    <strong>1,234</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Opponent Votes</span>
+                    <strong>876</strong>
+                </div>
+                <div class="detail-item">
+                    <span>Result</span>
+                    <strong class="win-text">WON</strong>
+                </div>
+            </div>
+            
+            <div class="details-rewards">
+                <h4>Rewards Earned</h4>
+                <ul>
+                    <li><i class="fas fa-coins"></i> 500 LOL Coins</li>
+                    <li><i class="fas fa-medal"></i> Gold Medal</li>
+                    <li><i class="fas fa-chart-line"></i> 50 Leaderboard Points</li>
+                </ul>
+            </div>
+            
+            <div class="details-memes">
+                <div class="meme-thumb">
+                    <img src="assets/images/meme1.jpg" alt="Your Meme">
+                    <p>Your Meme</p>
+                </div>
+                <div class="meme-thumb">
+                    <img src="assets/images/meme2.jpg" alt="Opponent Meme">
+                    <p>Opponent's Meme</p>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    document.getElementById('battleModal').style.display = 'flex';
+}
+
+function closeModal() {
+    document.getElementById('battleModal').style.display = 'none';
+}
+
+function loadMoreBattles() {
+    showNotification('Loading more battles...', 'info');
+    // In real app, fetch next page of battles
+}
+
+function logout() {
+    auth.logout();
+}
+
+// Close modal when clicking outside
+window.onclick = function(event) {
+    const modal = document.getElementById('battleModal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+}
+</script>
+
+</body>
+</html>
